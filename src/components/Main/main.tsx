@@ -7,7 +7,7 @@ interface MainProps {
 const Main: React.FC<MainProps> = (props) => {
 
     return (
-        <main className='border-2 border-purple-600'>
+        <main className='border-2 border-purple-600 h-screen'>
             {props.children}
         </main>
     )
