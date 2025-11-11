@@ -12,7 +12,7 @@ const Header: React.FC = (props) => {
         error, 
         isLoading
     } = useHeader();
-
+    
     const headerElements = useMemo(
         () => (
             isLoading 

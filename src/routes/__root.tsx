@@ -1,5 +1,9 @@
 import * as React from 'react';
 import { Outlet, createRootRoute } from '@tanstack/react-router';
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
 
 import Main from '../components/Main';
 import Header from '../components/Header';
@@ -11,14 +15,18 @@ export const Route = createRootRoute({
   notFoundComponent: () => <NotFound />,
 })
 
+const queryClient = new QueryClient()
+
 function RootComponent() {
   return (
     <React.Fragment>
-      <Header />
-        <Main>
-          <Outlet />
-        </Main>
-      <Footer />
+      <QueryClientProvider client={queryClient}>
+        <Header />
+          <Main>
+            <Outlet />
+          </Main>
+        <Footer />
+      </QueryClientProvider>
     </React.Fragment>
   )
 }
