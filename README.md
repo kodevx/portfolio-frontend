@@ -1,3 +1,3 @@
 # Porfolio Website in progress 🛠️ ...
 
-## Tech Stack 🧑🏻‍💻 : React + TypeScript + Vite + Tanstack (Router & Query)
+Tech Stack 🧑🏻‍💻 : React + TypeScript + Vite + Tanstack (Router & Query)
