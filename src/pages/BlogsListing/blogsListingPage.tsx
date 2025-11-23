@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 
-import FeaturedBlog from '../../../customComponents/Card/featuredBlog';
-import BlogsCard from '../../../customComponents/Card/blogCard';
+import Categories from '../../../components/Categories';
+import FeaturedBlog from '../../../components/Card/featuredBlog';
+import BlogsCard from '../../../components/Card/blogCard';
 
 import useBlogsListing from '../../../hooks/Blogs/useBlogsListing';
 
@@ -25,9 +26,9 @@ const BlogsListing = props => {
     return (
         <div>
             Blogs Page!
-            {/* <Categories categories={blogCategories} /> */}
+            <Categories categories={categories} />
             {/* <FeaturedBlog /> */}
-            {/* <div>{blogPosts}</div> */}
+            <div>{blogPosts}</div>
         </div>
     )
 }

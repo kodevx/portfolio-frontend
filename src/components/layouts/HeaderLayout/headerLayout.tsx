@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { Link } from '@tanstack/react-router';
 
-import PersonalIcon from '../../customComponents/PersonalIcon';
+import PersonalIcon from '../../common/PersonalIcon';
 
-import useHeader from '../../hooks/Header';
+import useHeader from './hooks/useHeader';
 
 const Header: React.FC = (props) => {
 

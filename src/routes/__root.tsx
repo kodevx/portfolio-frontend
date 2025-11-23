@@ -5,10 +5,10 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 
-import Main from '../components/Main';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import NotFound from '../components/NotFound';
+import Main from '../components/layouts/MainLayout';
+import Header from '../components/layouts/HeaderLayout';
+import Footer from '../components/layouts/FooterLayout';
+import NotFound from '../components/common/NotFound';
 
 export const Route = createRootRoute({
   component: RootComponent,
