@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
-import Categories from '../../../components/Categories';
-import FeaturedBlog from '../../../components/Card/featuredBlog';
-import BlogsCard from '../../../components/Card/blogCard';
+import Categories from '../../components/common/Categories';
+// import FeaturedBlog from './components/featuredBlog';
+import BlogsCard from './components/blogCard';
 
-import useBlogsListing from '../../../hooks/Blogs/useBlogsListing';
+import useBlogsListing from './hooks/useBlogsListing';
 
 const BlogsListing = props => {
 
