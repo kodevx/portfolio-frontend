@@ -1,17 +1,35 @@
 import React from 'react';
+import Button from '../Button';
 
-const Categories: React.FC = (props) => {
+import type { 
+    CategoryType, 
+    CategoriesType
+} from './types/categories';
 
-    const { categories } = props;
+const Categories: React.FC<CategoriesType> = (props) => {
 
-    const categoryElements = React.useMemo(() => (
-        <div>
-            
-        </div>
-    ), []);
+    const { 
+        categories,
+        activeCategoryId
+    } = props;
+
+    const categoryElements = React.useMemo(
+        () => categories.map((category: CategoryType) => (
+            <div key={category.id} className={'mx-3'}>
+                <Button 
+                    handleClick={() => {}}
+                    style={`tracking-widest cursor-pointer rounded-full h-10 w-40 transition delay-50 duration-300 ease-out ${activeCategoryId === category.id  ? `${category.color}` : ''}`}
+                    type={'button'}
+                >
+                    {category.name.toUpperCase()}
+                </Button>
+            </div>
+        )), 
+        [categories, activeCategoryId]
+    );
 
     return (
-        <div>
+        <div className={'flex'}>
             {categoryElements}
         </div>
     )
