@@ -1,61 +1,104 @@
 import React, { useCallback } from 'react';
-
-interface Blogs {
-    id: number
-    date: string 
-    title: string
-    category: string
-    smallDescription: string
-}
-
-interface Category {
-    id: number
-    name: string
-}
-
-interface useBlogsListing {
-    categories: Category[] | null
-    blogs: Blogs[] | null
-}
+import type { 
+    Blogs, 
+    Category, 
+    useBlogsListingType 
+} from '../types/blogsListing';
 
 const blogs_data = [{ 
     id: 1,
-    title: 'Title',
-    category: 'Coding',
+ title: 'What is Lorem Ipsum',
+    smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
+    category: {
+        id: 2,
+        name: 'Coding',
+        color: 'text-orange-500'
+    },
+    imageUrl: 'https://p0.piqsels.com/preview/572/875/699/abstract-expressionism-abstract-painting-art-artistic-thumbnail.jpg',
     date: 'June 12, 2025',
-    smallDescription: 'Small Description',
+    author: 'Jeff',
 },
 { 
-    id: 3,
-    title: 'Title',
-    smallDescription: 'Small Description',
-    category: 'Technology',
+    id: 2,
+    title: 'What is Lorem Ipsum',
+    smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
+    imageUrl: 'https://p0.piqsels.com/preview/572/875/699/abstract-expressionism-abstract-painting-art-artistic-thumbnail.jpg',
+    category: {
+        id: 3,
+        name: 'Technology',
+        color: 'text-sky-600'
+    },
+    author: 'Sam',
     date: 'June 13, 2025'
 },
 { 
-    id: 4,
-    title: 'Title',
-    smallDescription: 'Small Description',
-    category: 'Coding',
+    id: 3,
+    title: 'What is Lorem Ipsum',
+    smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
+    imageUrl: 'https://p0.piqsels.com/preview/572/875/699/abstract-expressionism-abstract-painting-art-artistic-thumbnail.jpg',
+    category: {
+        id: 2,
+        name: 'Coding',
+        color: 'text-orange-500'
+    },
+    author: 'Johnny',
     date: 'June 14, 2025'
 },
 { 
-    id: 5,
-    title: 'Title',
-    smallDescription: 'Small Description',
-    category: 'Technology',
+    id: 4,
+    title: 'What is Lorem Ipsum',
+    smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
+    imageUrl: 'https://p0.piqsels.com/preview/572/875/699/abstract-expressionism-abstract-painting-art-artistic-thumbnail.jpg',
+    category: {
+        id: 3,
+        name: 'Technology',
+        color: 'text-sky-600'
+    },
+    author: 'Rome',
+    date: 'June 15, 2025'
+},
+{ 
+    id: 4,
+    title: 'What is Lorem Ipsum',
+    smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
+    imageUrl: 'https://p0.piqsels.com/preview/572/875/699/abstract-expressionism-abstract-painting-art-artistic-thumbnail.jpg',
+    category: {
+        id: 3,
+        name: 'Technology',
+        color: 'text-sky-600'
+    },
+    author: 'Rome',
+    date: 'June 15, 2025'
+},
+{ 
+    id: 4,
+    title: 'What is Lorem Ipsum',
+    smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
+    imageUrl: 'https://p0.piqsels.com/preview/572/875/699/abstract-expressionism-abstract-painting-art-artistic-thumbnail.jpg',
+    category: {
+        id: 3,
+        name: 'Technology',
+        color: 'text-sky-600'
+    },
+    author: 'Rome',
     date: 'June 15, 2025'
 }];
 
 const categories_data = [{
     id: 1,
-    name: 'Coding'
+    name: 'All',
+    color: 'text-orange-700'
 },{
     id: 2,
-    name: 'Technology'
+    name: 'Coding',
+    color: 'text-orange-500'
+},{
+    id: 3,
+    name: 'Technology',
+    color: 'text-sky-600'
 }]
 
-const useBlogsListing = () : useBlogsListing => {
+const useBlogsListing = (): useBlogsListingType => {
 
     const [blogs , setBlogs] = React.useState<Blogs[] | null>(blogs_data);
     const [categories, setCategories] = React.useState<Category[] | null>(categories_data);
@@ -65,7 +108,7 @@ const useBlogsListing = () : useBlogsListing => {
             console.log("handle fetch Blogs invoked!");
         },
         []
-    )
+    );
 
     return {
         blogs,
