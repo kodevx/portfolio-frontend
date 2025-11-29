@@ -16,8 +16,5 @@ export default defineConfig({
       },
     }),
     tailwindcss()
-  ],
-  server: {
-    port: 8000
-  }
+  ]
 })
