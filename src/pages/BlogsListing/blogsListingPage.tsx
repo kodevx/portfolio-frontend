@@ -26,12 +26,12 @@ const BlogsListing = props => {
 
     return (
         <div className='font-gotham'>
-            <div className={'font-bold text-2xl flex flex-row justify-center border-2 border-red-100 tracking-normal'}>
+            <div className={'font-bold text-2xl flex flex-row justify-center tracking-normal'}>
                 <span>
                     B L O G S
                 </span>
             </div>
-            <div className={'flex flex-row justify-center border-2 border-red-100 mt-15 mb-12'}>
+            <div className={'flex flex-row justify-center mt-15 mb-12'}>
                 <Categories 
                     activeCategoryId={2} 
                     categories={categories} 
@@ -40,7 +40,7 @@ const BlogsListing = props => {
             <div className={'my-20'}>
                 <FeaturedBlog data={blogs[0]} />
             </div>
-            <div className='flex justify-center items-center border-2 border-pink-500'>
+            <div className='flex justify-center items-center'>
                 <div className='grid grid-cols-1 lg:grid-cols-3 gap-15 lg:gap-20'>
                     {blogPosts}
                 </div>

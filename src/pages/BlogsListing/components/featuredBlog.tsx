@@ -15,7 +15,7 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
     return (
         <div className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
             <div>
-                <img src={imageUrl} className={'border-2 border-red-500 h-96 w-full rounded-2xl'} />
+                <img src={imageUrl} className={'h-96 w-full rounded-2xl'} />
             </div>
             <div className={'flex flex-col lg:mt-5 mx-4 lg:mx-0'}>
                 <div className={`${category.color} text-lg tracking-widest`}>{category.name.toUpperCase()}</div>

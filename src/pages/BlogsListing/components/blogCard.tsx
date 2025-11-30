@@ -16,7 +16,7 @@ const BlogCard: React.FC<Blogs> = (props) => {
         <div className='flex justify-center'>
             <div className='flex flex-col cursor-pointer'>
                 <div className={'mb-5 lg:mb-0'}>
-                    <img src={imageUrl} className={'border-2 border-red-500 h-auto w-full rounded-2xl'} />
+                    <img src={imageUrl} className={'h-auto w-full rounded-2xl'} />
                 </div>
                 <div className='m-4'>
                     <div className={`text-lg lg:text-md mb-5 tracking-widest ${category.color}`}>{category.name.toUpperCase()}</div>
