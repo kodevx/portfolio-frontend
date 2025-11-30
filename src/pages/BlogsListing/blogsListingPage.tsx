@@ -26,9 +26,9 @@ const BlogsListing = props => {
 
     return (
         <div className='font-gotham'>
-            <div className={'font-bold text-2xl flex flex-row justify-center tracking-normal'}>
+            <div className={'font-bold text-7xl flex flex-row justify-center tracking-widest'}>
                 <span>
-                    B L O G S
+                    BLOGS
                 </span>
             </div>
             <div className={'flex flex-row justify-center mt-15 mb-12'}>
