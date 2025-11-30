@@ -37,9 +37,11 @@ const BlogsListing = props => {
                     categories={categories} 
                 />
             </div>
-            {/* <FeaturedBlog /> */}
+            <div className={'my-20'}>
+                <FeaturedBlog data={blogs[0]} />
+            </div>
             <div className='flex justify-center items-center border-2 border-pink-500'>
-                <div className='grid grid-cols-3 gap-20'>
+                <div className='grid grid-cols-1 lg:grid-cols-3 gap-15 lg:gap-20'>
                     {blogPosts}
                 </div>
             </div>

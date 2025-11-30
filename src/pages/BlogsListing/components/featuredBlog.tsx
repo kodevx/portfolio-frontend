@@ -1,28 +1,34 @@
 import React from 'react';
-import type { Blogs } from '../types/blogsListing';
+import type { FeaturedBlogType } from '../types/blogsListing';
 
-const FeaturedBlog: React.FC<Blogs> = (props) => {
+const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
 
     const { 
-        date, 
+        date,
         title,
-        category,
-        imageUrl,
         author,
+        imageUrl,
+        category,
         smallDescription
-    } = props;
+    } = data;
 
     return (
-        <div>
+        <div className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
             <div>
-                <image href={imageUrl} className={'border-2 border-red-500'} />
+                <img src={imageUrl} className={'border-2 border-red-500 h-96 w-full rounded-2xl'} />
             </div>
-            <div>
-                <div>{category}</div>
-                <div>{title}</div>
-                <div>{smallDescription}</div>
-                <div>{author}</div>
-                <div>{date}</div>
+            <div className={'flex flex-col lg:mt-5 mx-4 lg:mx-0'}>
+                <div className={`${category.color} text-lg tracking-widest`}>{category.name.toUpperCase()}</div>
+                <div className={'my-7'}>
+                    <div className={'text-3xl lg:text-5xl tracking-wide'}>{title}</div>
+                    <div className={'text-lg lg:text-lg text-gray-400 tracking-wide mt-3 mx-1.5 lg:mt-5 lg:ml-2 lg:mr-24 text-justify'}>
+                        {smallDescription}
+                    </div>
+                </div>
+                <div className={'ml-1.5 mt-3 lg:mt-5 lg:ml-2'}>
+                    <div>{author}</div>
+                    <div className='text-gray-400'>{date}</div>
+                </div>
             </div>
         </div>
     )

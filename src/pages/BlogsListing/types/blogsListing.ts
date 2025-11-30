@@ -1,5 +1,4 @@
 import type { CategoryType } from "../../../components/common/Categories/types/categories"
-
 export interface Blogs {
     id: number
     date: string 
@@ -16,6 +15,9 @@ export interface Category {
 export interface BlogsListing {
     categories: Category[] | null
     blogs: Blogs[] | null
+}
+export interface FeaturedBlogType {
+    data: Blogs
 }
 export interface useBlogsListingType {
     categories: Category[] | null
