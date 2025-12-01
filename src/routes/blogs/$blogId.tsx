@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import BlogDetails from '../../pages/BlogDetails';
 
 export const Route = createFileRoute('/blogs/$blogId')({
   component: RouteComponent,
@@ -6,5 +7,10 @@ export const Route = createFileRoute('/blogs/$blogId')({
 
 function RouteComponent() {
     const { blogId } = Route.useParams();
-    return <div>{`Hello "/blogs/${blogId}!`}</div>
+
+    return (
+      <div>
+        <BlogDetails id={Number(blogId)} />
+      </div>
+    )
 }
