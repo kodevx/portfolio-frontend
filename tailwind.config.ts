@@ -11,6 +11,7 @@
           fontFamily: {
             gotham: ['Gotham','sans-serif'],
             alan: ['AlanSans','sans-serif'],
+            louis: ['Louis','sans-serif']
           },
         }
       },

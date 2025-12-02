@@ -2,11 +2,16 @@
 @config "../tailwind.config.ts";
 
 @font-face {
+  font-family: "Louis";
+  src: url('/Fonts/LouisGeorgeCafe/LouisGeorgeCafe.ttf')
+}
+
+@font-face {
   font-family: "Gotham";
-  src: url('Fonts/Gotham/Gotham-Bold.otf')
+  src: url('/Fonts/Gotham/Gotham-Bold.otf')
 }
 
 @font-face {
   font-family: "AlanSans";
-  src: url('Fonts/AlanSans/AlanSans-Regular.otf')
+  src: url('/Fonts/AlanSans/AlanSans-Regular.otf')
 }
