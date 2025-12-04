@@ -1,10 +1,11 @@
+import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
+import { BACKEND_URL } from '../../../../constants/constants';
 interface HeaderLinks {
     id: string
     name: string
     link: string
 }
-
 interface useHeaderProps {
     data: HeaderLinks[]
     isLoading: boolean
@@ -13,44 +14,34 @@ interface useHeaderProps {
 
 const useHeader = () : useHeaderProps => {
 
-    // const { 
-    //     isPending, 
-    //     error: queryError, 
-    //     data: queryData 
-    // } = useQuery({
-    //     queryKey: ['repoData'],
-    //     queryFn: () =>
-    //         fetch('https://fake-json-api.mock.beeceptor.com/users').then((res) =>
-    //             res.json(),
-    //         ),
-    // });
+    const { 
+        isPending, 
+        error: queryError, 
+        data: headerData 
+    } = useQuery({
+        queryKey: ['headerData'],
+        queryFn: async ({ signal }) => {
+
+            const responseData = await axios.get(`${BACKEND_URL}/header-data/`, {
+                responseType: 'json',
+                signal
+            })
+            .then(({ data }) => (data))
+            .catch(error => (error));
+
+            return responseData;
+        },
+    });
     
-    // console.log("queryData: ",queryData);
-    // console.log("isPending: ",isPending);
+    console.log("queryData: ",headerData);
+    console.log("queryError: ",queryError);
+    console.log("isPending: ",isPending);
 
     return {
         error: false,
-        isLoading: false,
-        data: header_data
+        isLoading: isPending,
+        data: headerData
     }
 }
 
 export default useHeader;
-
-const header_data = [{
-    id: '1',
-    link: '/blogs',
-    name: 'Blogs'
-},{
-    id: '2',
-    link: '/work-life',
-    name: 'Work Life'
-},{
-    id: '3',
-    link: '/photography',
-    name: 'Photography'
-},{
-    id: '4',
-    link: '/contact',
-    name: 'Contact'
-}];
