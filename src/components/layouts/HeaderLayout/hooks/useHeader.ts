@@ -4,7 +4,7 @@ import { BACKEND_URL } from '../../../../constants/constants';
 interface HeaderLinks {
     id: string
     name: string
-    link: string
+    url_link: string
 }
 interface useHeaderProps {
     data: HeaderLinks[]

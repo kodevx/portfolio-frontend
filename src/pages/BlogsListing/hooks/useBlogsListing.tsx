@@ -7,7 +7,7 @@ import type {
 
 const blogs_data = [{ 
     id: 1,
- title: 'What is Lorem Ipsum',
+    title: 'What is Lorem Ipsum',
     smallDescription: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s',
     category: {
         id: 2,

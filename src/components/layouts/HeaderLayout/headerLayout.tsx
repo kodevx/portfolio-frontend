@@ -18,7 +18,7 @@ const Header: React.FC = (props) => {
             isLoading 
                 ?   <div>{'Shimmer...'}</div>
                 :   data.map((data) => (
-                        <Link id={data.id} to={data.link} className={'tracking-wider'}>
+                        <Link id={data.id} to={data.url_link} className={'tracking-wider'}>
                             {data.name.toUpperCase()}
                         </Link>
                     ))
