@@ -13,6 +13,7 @@ const BlogsListing = props => {
         categories
     } = useBlogsListing();
 
+
     const blogPosts = useMemo(
         () => {
             return blogs && 
@@ -37,14 +38,18 @@ const BlogsListing = props => {
                     categories={categories} 
                 />
             </div>
-            <div className={'my-20'}>
-                <FeaturedBlog data={blogs[0]} />
-            </div>
-            <div className='flex justify-center items-center'>
-                <div className='grid grid-cols-1 lg:grid-cols-3 gap-15 lg:gap-20'>
-                    {blogPosts}
-                </div>
-            </div>
+            {blogs && blogs.length > 0 ? (
+                <>
+                    <div className={'my-20'}>
+                        <FeaturedBlog data={blogs[0]} />
+                    </div>
+                    <div className='flex justify-center items-center'>
+                        <div className='grid grid-cols-1 lg:grid-cols-3 gap-15 lg:gap-20'>
+                            {blogPosts}
+                        </div>
+                    </div>
+                </>
+            ) : 'shimmer...'}
         </div>
     )
 }

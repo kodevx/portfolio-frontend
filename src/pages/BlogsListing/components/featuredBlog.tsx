@@ -7,22 +7,22 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
         date,
         title,
         author,
-        imageUrl,
+        image_url,
         category,
-        smallDescription
+        short_description
     } = data;
 
     return (
         <div className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
             <div>
-                <img src={imageUrl} className={'h-96 w-full rounded-2xl'} />
+                <img src={image_url} className={'h-96 w-full rounded-2xl'} alt={"featured-blog-image"}/>
             </div>
             <div className={'flex flex-col lg:mt-5 mx-4 lg:mx-0'}>
                 <div className={`${category.color} text-lg tracking-widest`}>{category.name.toUpperCase()}</div>
                 <div className={'my-7'}>
                     <div className={'text-3xl lg:text-5xl tracking-wide'}>{title}</div>
                     <div className={'text-lg lg:text-lg text-gray-400 tracking-wide mt-3 mx-1.5 lg:mt-5 lg:ml-2 lg:mr-24 text-justify'}>
-                        {smallDescription}
+                        {short_description}
                     </div>
                 </div>
                 <div className={'ml-1.5 mt-3 lg:mt-5 lg:ml-2'}>

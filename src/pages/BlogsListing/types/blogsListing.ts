@@ -3,14 +3,15 @@ export interface Blogs {
     id: number
     date: string 
     title: string
-    imageUrl?: string
+    image_url?: string
     category: CategoryType
     author: string
-    smallDescription: string
+    short_description: string
 }
 export interface Category {
     id: number
     name: string
+    color: string
 }
 export interface BlogsListing {
     categories: Category[] | null
