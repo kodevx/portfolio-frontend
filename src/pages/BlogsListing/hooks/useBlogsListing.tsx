@@ -5,6 +5,9 @@ import type {
     useBlogsListingType 
 } from '../types/blogsListing';
 
+import { hangleGetBlogsData } from '../api/blogListingApi';
+import { useQuery } from '@tanstack/react-query';
+
 const blogs_data = [{ 
     id: 1,
     title: 'What is Lorem Ipsum',
@@ -100,15 +103,22 @@ const categories_data = [{
 
 const useBlogsListing = (): useBlogsListingType => {
 
-    const [blogs , setBlogs] = React.useState<Blogs[] | null>(blogs_data);
+    const [blogs , setBlogs] = React.useState<Blogs[] | null>(null);
     const [categories, setCategories] = React.useState<Category[] | null>(categories_data);
 
-    const handleFetchBlogs = useCallback(
-        async () => {
-            console.log("handle fetch Blogs invoked!");
+    const { 
+        data: blogsData, 
+        isPending: isLoading, 
+        error: blogsDataError, 
+    } = useQuery({
+        queryKey: ['blogsData'],
+        queryFn: async ({ signal }) => {
+            const data = await hangleGetBlogsData(signal);
+            setBlogs(data);
         },
-        []
-    );
+    });
+
+    console.log("blogsData: ",blogs);
 
     return {
         blogs,
