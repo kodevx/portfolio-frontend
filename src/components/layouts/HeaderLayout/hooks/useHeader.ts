@@ -33,7 +33,7 @@ const useHeader = () : useHeaderProps => {
         },
     });
     
-    console.log("queryData: ",headerData);
+    console.log("headerData: ",headerData);
     console.log("queryError: ",queryError);
     console.log("isPending: ",isPending);
 

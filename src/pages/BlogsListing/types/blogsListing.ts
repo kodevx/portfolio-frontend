@@ -21,6 +21,10 @@ export interface FeaturedBlogType {
     data: Blogs
 }
 export interface useBlogsListingType {
-    categories: Category[] | null
+    isError: boolean
+    isLoading: boolean
     blogs: Blogs[] | null
+    activeCategoryId: number
+    categories: Category[] | null
+    handleCategoryId: (id: number) => void
 }

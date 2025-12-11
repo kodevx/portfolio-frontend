@@ -31,4 +31,3 @@ const BlogDetails: React.FC<BlogDetailsType> = ({ id }) => {
 }
 
 export default BlogDetails;
-

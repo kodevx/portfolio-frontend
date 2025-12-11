@@ -1,5 +1,6 @@
 import React from 'react';
 import type { FeaturedBlogType } from '../types/blogsListing';
+import { getRefinedDataFormat } from '../../../utils/getRefinedData';
 
 const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
 
@@ -11,6 +12,8 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
         category,
         short_description
     } = data;
+
+    const refinedDate = getRefinedDataFormat(date);
 
     return (
         <div className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
@@ -27,7 +30,9 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
                 </div>
                 <div className={'ml-1.5 mt-3 lg:mt-5 lg:ml-2'}>
                     <div>{author}</div>
-                    <div className='text-gray-400'>{date}</div>
+                    <div className='text-gray-400'>
+                        {refinedDate}
+                    </div>
                 </div>
             </div>
         </div>

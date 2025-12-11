@@ -8,4 +8,5 @@ export interface CategoryType {
 export interface CategoriesType {    
     activeCategoryId: number
     categories: CategoryType[]
+    handleCategoryId: (id: number) => void
 }

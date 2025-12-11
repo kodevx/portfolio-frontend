@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Blogs } from '../types/blogsListing';
+import { getRefinedDataFormat } from '../../../utils/getRefinedData';
 
 const BlogCard: React.FC<Blogs> = (props) => {
 
@@ -12,6 +13,8 @@ const BlogCard: React.FC<Blogs> = (props) => {
         short_description
     } = props;
 
+    const refinedDate = getRefinedDataFormat(date);
+
     return (
         <div className='flex justify-center'>
             <div className='flex flex-col cursor-pointer'>
@@ -23,7 +26,7 @@ const BlogCard: React.FC<Blogs> = (props) => {
                     <div className={'text-3xl tracking-wide lg:text-xl mt-7 lg:mt-0'}>{title}</div>
                     <div className='text-md text-gray-400 ml-1 lg:ml-0 mt-3 lg:mt-1 text-justify'>{short_description}</div>
                     <div className='mt-7 lg:mt-5 text-md lg:text-sm'>{author}</div>
-                    <div className='text-md lg:text-sm lg:mt-0.5 text-gray-400'>{date}</div>
+                    <div className='text-md lg:text-sm lg:mt-0.5 text-gray-400'>{refinedDate}</div>
                 </div>
             </div>
         </div>

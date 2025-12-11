@@ -10,8 +10,18 @@ const BlogsListing = props => {
 
     const { 
         blogs,
-        categories
+        categories,
+        isLoading,
+        isError,
+        activeCategoryId,
+        handleCategoryId
     } = useBlogsListing();
+
+    if(isLoading) {
+        return 'shimmer ...';
+    } else if(isError) {
+        return 'error ...'
+    }
 
 
     const blogPosts = useMemo(
@@ -33,10 +43,13 @@ const BlogsListing = props => {
                 </span>
             </div>
             <div className={'flex flex-row justify-center mt-15 mb-12'}>
-                <Categories 
-                    activeCategoryId={2} 
-                    categories={categories} 
-                />
+                {categories && (
+                    <Categories 
+                        categories={categories} 
+                        activeCategoryId={activeCategoryId} 
+                        handleCategoryId={handleCategoryId}
+                    />
+                )}
             </div>
             {blogs && blogs.length > 0 ? (
                 <>
