@@ -4,7 +4,8 @@ import { getRefinedDataFormat } from '../../../utils/getRefinedData';
 
 const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
 
-    const { 
+    const {
+        id,
         date,
         title,
         author,
@@ -16,7 +17,7 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
     const refinedDate = getRefinedDataFormat(date);
 
     return (
-        <div className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
+        <a href={`/blogs/${id}`} className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
             <div>
                 <img src={image_url} className={'h-96 w-full rounded-2xl'} alt={"featured-blog-image"}/>
             </div>
@@ -35,7 +36,7 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </a>
     )
 }
 

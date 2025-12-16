@@ -10,9 +10,9 @@ const BlogsListing = props => {
 
     const { 
         blogs,
-        categories,
-        isLoading,
         isError,
+        isLoading,
+        categories,
         activeCategoryId,
         handleCategoryId
     } = useBlogsListing();
@@ -29,7 +29,7 @@ const BlogsListing = props => {
             return blogs && 
                    blogs.length > 0 && 
                    blogs.slice(1).map((blog) => (
-                     <BlogsCard {...blog} />
+                     <BlogsCard key={blog.id} {...blog} />
                    ));
         },
         [blogs]

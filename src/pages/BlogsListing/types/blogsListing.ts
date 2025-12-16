@@ -4,6 +4,7 @@ export interface Blogs {
     date: string 
     title: string
     image_url?: string
+    html_content: string
     category: CategoryType
     author: string
     short_description: string

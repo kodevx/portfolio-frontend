@@ -15,7 +15,7 @@ import {
 const INITIAL_CATEGORIES_DATA = [{
     id: 0,
     name: 'All',
-    color: 'text-black'
+    color: 'text-teal-500'
 }]
 
 const useBlogsListing = (): useBlogsListingType => {
@@ -28,7 +28,7 @@ const useBlogsListing = (): useBlogsListingType => {
     const { 
         data: blogsData,
         isPending: isBlogDataLoading, 
-        error: blogsDataError, 
+        error: blogsDataError
     } = useQuery({
         queryKey: ['blogsData', activeCategoryId],
         queryFn: () => fetchBlogs(activeCategoryId),
