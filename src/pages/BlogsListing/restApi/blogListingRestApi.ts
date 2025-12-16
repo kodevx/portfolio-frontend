@@ -3,15 +3,16 @@ import { BACKEND_URL } from '../../../constants/constants';
 
 export const fetchBlogs = async (categoryId: number) => {
 
-        return await axios.get(`${BACKEND_URL}/blogs/${categoryId}`, {
+        return await axios.get(`${BACKEND_URL}/blogs/category/${categoryId}`, {
             timeout: 5000,
             responseType: 'json'
         })
-        .then(({ data }) => data)
-        .catch(error => {
+        .then(({ data }) => (
+            data
+        )).catch(error => {
             console.log("Fetch Blogs Data Error!")
         });
-
+        
 }
 
 export const fetchBlogCategories = async () => {
