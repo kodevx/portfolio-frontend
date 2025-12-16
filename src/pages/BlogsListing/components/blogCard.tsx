@@ -5,6 +5,7 @@ import { getRefinedDataFormat } from '../../../utils/getRefinedData';
 const BlogCard: React.FC<Blogs> = (props) => {
 
     const { 
+        id,
         date, 
         title,
         author,
@@ -16,7 +17,7 @@ const BlogCard: React.FC<Blogs> = (props) => {
     const refinedDate = getRefinedDataFormat(date);
 
     return (
-        <div className='flex justify-center'>
+        <a href={`/blogs/${id}`} className='flex justify-center'>
             <div className='flex flex-col cursor-pointer'>
                 <div className={'mb-5 lg:mb-0'}>
                     <img src={image_url} className={'h-auto w-full rounded-2xl'} alt={"blog-card-image"}/>
@@ -29,7 +30,7 @@ const BlogCard: React.FC<Blogs> = (props) => {
                     <div className='text-md lg:text-sm lg:mt-0.5 text-gray-400'>{refinedDate}</div>
                 </div>
             </div>
-        </div>
+        </a>
     )
 }
 
