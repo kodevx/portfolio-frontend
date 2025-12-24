@@ -6,6 +6,7 @@ const AddBlogForm = () => {
 
     const { 
         initialValues,
+        categoryOptions,
         handleValidation,
         handleFormValues
     } = useAddBlogForm();
@@ -14,6 +15,7 @@ const AddBlogForm = () => {
         <div>
             <BlogForm 
                 initialValues={initialValues}
+                categoryOptions={categoryOptions}
                 handleSubmit={handleFormValues}
                 validateTextField={handleValidation}
             />

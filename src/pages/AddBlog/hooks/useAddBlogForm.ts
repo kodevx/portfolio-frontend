@@ -1,7 +1,23 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+
+import type { BlogDataType, ValidationType, BlogSelectOptions } from '../types/addBlogFormTypes';
+import type { Category } from '../../BlogsListing/types/blogsListing';
+
 import { validateTextfield } from '../../../utils/formValidations';
-import type { ValidationType } from '../types/addBlogFormTypes';
+import { fetchBlogCategories } from '../../BlogsListing/restapi/blogListingRestApi';
+
+import { addBlogDetails } from '../restapi/addBlogRestApi';
+
+const getSelectedCategory = (categories: Category[], categoryId: number) => {
+    return categories.find(category => category.id === categoryId);
+}
+
+const INITIAL_CATEGORIES_OPTIONS = [{ id: 0, label: "All", value: 0 }];
 
 const useAddBlogForm = () => {
+
+    const [categoryOptions, setCategoryOptions] = useState<BlogSelectOptions[]>(INITIAL_CATEGORIES_OPTIONS);
 
     const handleValidation = (values) => {
         const errors: ValidationType = {};
@@ -15,9 +31,63 @@ const useAddBlogForm = () => {
         return errors;
     }
 
-    const handleFormValues = (values) => {
-        console.log("FormValues: ",values)
-    }
+    const {  
+        data: blogCategoriesData,
+        isPending: isCategoriesLoading,
+        error: categoriesError
+    } = useQuery({
+        queryKey: ['blogCategories'],
+        queryFn: () => fetchBlogCategories()
+    });
+
+    console.log("blogCategoriesData: ",blogCategoriesData);
+
+    useEffect(
+        () => {
+            if(blogCategoriesData && blogCategoriesData.length > 0) {
+                setCategoryOptions(
+                    blogCategoriesData.map((category: Category) => ({ 
+                            id: category.id, 
+                            label: category.name, 
+                            value: category.id 
+                        })
+                    )
+                );
+            }
+        },
+        [blogCategoriesData]
+    );
+
+    const handleFormValues = useCallback(
+        async (formValues: BlogDataType) => {
+            try {
+                console.log("FormValues: ",formValues);
+
+                const blogCreationDate = new Date().toLocaleDateString('fr-CA');
+
+                const selectedCategory = getSelectedCategory(blogCategoriesData, Number(formValues.category));
+
+                const blogData = {
+                    date: blogCreationDate,
+                    title: formValues.title,
+                    author: formValues.author,
+                    image_url: formValues.imageUrl,
+                    html_content: formValues.htmlContent,
+                    category: selectedCategory,
+                    short_description: formValues.shortDescription
+                };
+
+                console.log("BlogData: ",blogData);
+
+                const responseData = await addBlogDetails(blogData);
+
+                console.log("add Blog Data: ",responseData);
+            } catch(err) {
+                console.log("Add Blog Data Error: ", err);
+            }
+        },
+        [blogCategoriesData]
+    );
 
     const initialValues = {
         title: null,
@@ -29,6 +99,7 @@ const useAddBlogForm = () => {
 
     return {
         initialValues,
+        categoryOptions,
         handleValidation,
         handleFormValues
     }

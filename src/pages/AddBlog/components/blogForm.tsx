@@ -1,9 +1,14 @@
 import { Formik, Field, Form } from "formik";
+
+import Button from "../../../components/common/Button";
+import Select from "../../../components/common/Select";
+
 import { validateTextfield, validateImageUrl } from '../../../utils/formValidations';
 
 const AddBlogForm = (props) => {
 
     const { 
+        categoryOptions,
         handleSubmit,
         initialValues,
         handleValidation
@@ -72,6 +77,17 @@ const AddBlogForm = (props) => {
                             {errors.author && touched.author && <div className="mt-5 ml-6 text-red-500">{errors.author}</div>}
                         </div>
                         <div className="mb-14">
+                            <Select 
+                                name={"category"}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                options={categoryOptions}
+                                placeholder={'Select Category'}
+                                styles={'h-14 w-120 text-gray-500 px-4 sm:w-150 md:w-170 lg:w-250 border-4 border-gray-200 rounded-full p-1'}
+                            />
+                            {errors.htmlContent && touched.htmlContent && <div className="mt-5 ml-6 text-red-500">{errors.htmlContent}</div>}
+                        </div>
+                        <div className="mb-14">
                             <textarea
                                 name={"htmlContent"}
                                 onChange={handleChange}
@@ -82,9 +98,13 @@ const AddBlogForm = (props) => {
                             />
                             {errors.htmlContent && touched.htmlContent && <div className="mt-5 ml-6 text-red-500">{errors.htmlContent}</div>}
                         </div>
-                        <button disabled={isValidating} type="submit" className={"border-2 disabled:cursor-not-allowed active:scale-95 hover:transition delay-50 duration-300 ease-out hover:scale-105 border-black rounded-full h-12 w-50 font-gotham font-bold"}>
+                        <Button 
+                            disabled={isValidating} 
+                            type={"submit"}
+                            style={"border-2 disabled:cursor-not-allowed active:scale-95 hover:transition delay-50 duration-300 ease-out hover:scale-105 border-black rounded-full h-12 w-50 font-gotham font-bold"}
+                        >
                             SUBMIT
-                        </button>
+                        </Button>
                     </Form>
                 )}
             </Formik>
