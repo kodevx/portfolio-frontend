@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Blogs } from '../types/blogsListing';
-import { getRefinedDataFormat } from '../../../utils/getRefinedData';
+import { getRefinedDateFormat } from '../../../utils/getRefinedDate';
 
 const BlogCard: React.FC<Blogs> = (props) => {
 
@@ -14,7 +14,7 @@ const BlogCard: React.FC<Blogs> = (props) => {
         short_description
     } = props;
 
-    const refinedDate = getRefinedDataFormat(date);
+    const refinedDate = getRefinedDateFormat(date);
 
     return (
         <a href={`/blogs/${id}`} className='flex justify-center'>

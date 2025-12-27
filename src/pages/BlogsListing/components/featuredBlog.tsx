@@ -1,6 +1,6 @@
 import React from 'react';
 import type { FeaturedBlogType } from '../types/blogsListing';
-import { getRefinedDataFormat } from '../../../utils/getRefinedData';
+import { getRefinedDateFormat } from '../../../utils/getRefinedDate';
 
 const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
 
@@ -14,7 +14,7 @@ const FeaturedBlog: React.FC<FeaturedBlogType> = ({ data }) => {
         short_description
     } = data;
 
-    const refinedDate = getRefinedDataFormat(date);
+    const refinedDate = getRefinedDateFormat(date);
 
     return (
         <a href={`/blogs/${id}`} className={'grid grid-col-1 lg:grid-cols-2 gap-10 cursor-pointer'}>
