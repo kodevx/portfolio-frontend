@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import Categories from '../../components/common/Categories';
 import FeaturedBlog from './components/featuredBlog';
 import BlogsCard from './components/blogCard';
+import Shimmer from './shimmers';
 
 import useBlogsListing from './hooks/useBlogsListing';
 
@@ -17,10 +18,12 @@ const BlogsListing = props => {
         handleCategoryId
     } = useBlogsListing();
 
-    if(isLoading) {
-        return 'shimmer ...';
+    if(!isLoading) {
+        return (
+            <Shimmer />
+        );
     } else if(isError) {
-        return 'error ...'
+        return 'error ...';
     }
 
 
