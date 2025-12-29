@@ -18,7 +18,7 @@ const BlogsListing = props => {
         handleCategoryId
     } = useBlogsListing();
 
-    if(!isLoading) {
+    if(isLoading) {
         return (
             <Shimmer />
         );

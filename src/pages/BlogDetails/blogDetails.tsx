@@ -1,5 +1,6 @@
 import React from 'react';
 import type { BlogDetailsType } from './types/blogDetails';
+import Shimmer from './shimmers';
 
 import useBlogsDetails from './hooks/useBlogDetails';
 
@@ -15,7 +16,7 @@ const BlogDetails: React.FC<BlogDetailsType> = ({ id }) => {
     // console.log("data: ",blogData);
 
     if(isBlogDetailsLoading || !blogData) {
-        return 'Shimmer ...';
+        return <Shimmer />;
     }
 
     return (
