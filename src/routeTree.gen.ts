@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkLifeIndexRouteImport } from './routes/work-life/index'
 import { Route as ContactIndexRouteImport } from './routes/contact/index'
 import { Route as BlogsIndexRouteImport } from './routes/blogs/index'
 import { Route as BlogsAddRouteImport } from './routes/blogs/add'
@@ -18,6 +19,11 @@ import { Route as BlogsBlogIdRouteImport } from './routes/blogs/$blogId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLifeIndexRoute = WorkLifeIndexRouteImport.update({
+  id: '/work-life/',
+  path: '/work-life/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactIndexRoute = ContactIndexRouteImport.update({
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/blogs/add': typeof BlogsAddRoute
   '/blogs': typeof BlogsIndexRoute
   '/contact': typeof ContactIndexRoute
+  '/work-life': typeof WorkLifeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/blogs/add': typeof BlogsAddRoute
   '/blogs': typeof BlogsIndexRoute
   '/contact': typeof ContactIndexRoute
+  '/work-life': typeof WorkLifeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,12 +70,25 @@ export interface FileRoutesById {
   '/blogs/add': typeof BlogsAddRoute
   '/blogs/': typeof BlogsIndexRoute
   '/contact/': typeof ContactIndexRoute
+  '/work-life/': typeof WorkLifeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blogs/$blogId' | '/blogs/add' | '/blogs' | '/contact'
+  fullPaths:
+    | '/'
+    | '/blogs/$blogId'
+    | '/blogs/add'
+    | '/blogs'
+    | '/contact'
+    | '/work-life'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blogs/$blogId' | '/blogs/add' | '/blogs' | '/contact'
+  to:
+    | '/'
+    | '/blogs/$blogId'
+    | '/blogs/add'
+    | '/blogs'
+    | '/contact'
+    | '/work-life'
   id:
     | '__root__'
     | '/'
@@ -75,6 +96,7 @@ export interface FileRouteTypes {
     | '/blogs/add'
     | '/blogs/'
     | '/contact/'
+    | '/work-life/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -83,6 +105,7 @@ export interface RootRouteChildren {
   BlogsAddRoute: typeof BlogsAddRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   ContactIndexRoute: typeof ContactIndexRoute
+  WorkLifeIndexRoute: typeof WorkLifeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-life/': {
+      id: '/work-life/'
+      path: '/work-life'
+      fullPath: '/work-life'
+      preLoaderRoute: typeof WorkLifeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact/': {
@@ -131,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsAddRoute: BlogsAddRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   ContactIndexRoute: ContactIndexRoute,
+  WorkLifeIndexRoute: WorkLifeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
