@@ -94,7 +94,7 @@ const WorkLifePage = () => {
                     trigger: '.marker2',
                     // markers: true,
                     pin: true,
-                    start: "top 50%",
+                    start: "top 40%",
                     pinType: "transform",
                     end: () => `+=${document.querySelector(".company2").offsetHeight}`
                 }
@@ -103,7 +103,7 @@ const WorkLifePage = () => {
                 yPercent: '0',
                 opacity: 0,
                 scrollTrigger: {
-                    markers: true,
+                    // markers: true,
                     trigger: '.work3-flow',
                     start: "top 20%",
                     pinType: "transform",
@@ -166,18 +166,41 @@ const WorkLifePage = () => {
                     </div>
                     <div className={'flex flex-col'}>
                         <div className={'my-15 mx-10'}>
-                            <div className='mb-10 font-gotham text-2xl tracking-wider'>{'WEBANDCRAFTS'}</div>
-                            <div className={'work1 h-auto w-150 border-2 border-amber-400 font-alan'}>
+                            <div className={'mb-10'}>
+                                <div className='mb-1 font-gotham text-2xl tracking-wider'>{'WEBANDCRAFTS'}</div>
+                                <div className='font-alan text-lg tracking-wider'>{'Infopark, Thrissur, Kerala'}</div>
+                            </div>
+                            <div className={'work1 h-auto w-150 font-alan'}>
                                 <ul className={'tracking-wider'}>
-                                    <li>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
-                                    <li>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
-                                    <li>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
-                                    <li>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                    <li>
+                                        <div className={'mb-5'}>
+                                            <div className={'font-gotham text-xl mb-3 font-bold'}>Senior Software Developer</div>
+                                            <ul className={'list-disc ml-6'}>
+                                                <li className={'mb-1'}>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                                <li className={'mb-1'}>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                                <li className={'mb-1'}>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div className={'mb-5'}>
+                                            <div className={'font-gotham text-xl mb-3 font-bold'}>Associate Software Developer</div>
+                                            <ul className={'list-disc ml-6'}>
+                                                <li className={'mb-1'}>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                                <li className={'mb-1'}>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                                <li className={'mb-1'}>{`Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).`}</li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div className={'font-gotham text-xl font-bold'}>Junior Software Developer</div>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
                 </div>
+                
                 <div className={'work2-flow flex flex-row mt-40 mr-170'}>
                     <div className={'flex flex-col'}>
                         <div className={'my-15 mx-10 flex flex-col items-end'}>
