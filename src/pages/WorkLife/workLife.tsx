@@ -60,6 +60,21 @@ const WorkLifePage = () => {
                     end: () => `+=${document.querySelector(".company1").offsetHeight}`
                 }
             })
+            .fromTo('.work2-flow', {
+                yPercent: '0',
+                opacity: 0,
+                scrollTrigger: {
+                    // markers: true,
+                    trigger: '.work2-flow',
+                    start: "top 50%",
+                    pinType: "transform",
+                }
+            },{
+                yPercent: '1',
+                duration: 1,
+                opacity: 1,
+                ease: 'power1.inOut',
+            })
             .fromTo('.company2-joined-date', {
                 yPercent: '0',
                 opacity: 0,
@@ -84,11 +99,26 @@ const WorkLifePage = () => {
                     end: () => `+=${document.querySelector(".company2").offsetHeight}`
                 }
             })
+            .fromTo('.work3-flow', {
+                yPercent: '0',
+                opacity: 0,
+                scrollTrigger: {
+                    markers: true,
+                    trigger: '.work3-flow',
+                    start: "top 20%",
+                    pinType: "transform",
+                }
+            },{
+                yPercent: '1',
+                duration: 1,
+                opacity: 1,
+                ease: 'power1.inOut',
+            })
             .fromTo('.company3-joined-date', {
                 yPercent: '0',
                 opacity: 0,
                 scrollTrigger: {
-                    trigger: '.marker3',
+                    trigger: '.work3-flow',
                     start: "top 20%",
                     end: () => `+=${document.querySelector(".work3-flow").offsetHeight}`
                 }
@@ -174,8 +204,8 @@ const WorkLifePage = () => {
                 
                 <div className={'work3-flow flex flex-row mt-40 ml-135'}>
                     <div className={'flex flex-col justify-between items-end mr-5'}>
-                        <div className={'company3-joined-date font-alan text-lg tracking-wider'}>February, 2025</div>
-                        <div className={'compny3-joined-date font-alan text-lg tracking-wider'}>June, 2020</div>
+                        <div className={'company3-joined-date font-alan text-lg tracking-wider'}>November, 2019</div>
+                        <div className={'compny3-joined-date font-alan text-lg tracking-wider'}>October, 2019</div>
                     </div>
                     <div className={'flex flex-row relative company3'}>
                         <div className={'h-7 w-7 rounded-full marker3 border-5 border-white bg-linear-to-b from-sky-500 to-cyan-200'} />
