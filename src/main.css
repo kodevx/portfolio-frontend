@@ -16,6 +16,23 @@
   src: url('/Fonts/AlanSans/AlanSans-Regular.otf')
 }
 
+@layer components {
+
+  /*     Work Life Page Styles    */
+  .designation-title {
+    @apply font-gotham text-xl mb-3 font-bold;
+  }
+  .designation-list-parent {
+    @apply list-disc ml-6
+  }
+  .designation-list-child {
+    @apply mb-1
+  }
+  .designation-list-parent-2 {
+    @apply ml-6 text-right
+  }
+}
+
 .hover-text-container { 
   line-height: 1;
   overflow: hidden;
@@ -28,3 +45,5 @@
   font-kerning: none;
   text-rendering: optimizeSpeed
 }
+
+
