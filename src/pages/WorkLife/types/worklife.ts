@@ -15,3 +15,7 @@ export interface useWorkLifeType {
     data: companyData[] | null
     error: Error | null
 }
+
+export interface WorkTimelineType {
+    data: companyData[] | null
+}

@@ -12,3 +12,14 @@ export const getRefinedDateFormat = (date: string) => {
     return refinedDateFormat;
 
 }
+
+export const getRefinedDateStringFormat = (date: string) => {
+
+    const refinedDateFormat = new Date(date).toLocaleDateString('en-GB', { 
+        month: 'long', 
+        year: 'numeric' 
+    });
+
+    return refinedDateFormat?.split(" ")[0]+", "+refinedDateFormat?.split(" ")[1]
+
+} 
