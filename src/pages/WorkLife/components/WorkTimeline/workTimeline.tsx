@@ -243,9 +243,9 @@ const WorkTimeline: React.FC<WorkTimelineType> = (props) => {
                         <div className={'company3-joined-date font-alan text-lg tracking-wider'}>{data ? getRefinedDateStringFormat(data[2].end_date) : null}</div>
                         <div className={'compny3-joined-date font-alan text-lg tracking-wider'}>{data ? getRefinedDateStringFormat(data[2].start_date) : null}</div>
                     </div>
-                    <div className={'flex flex-row relative company3'}> {/* TODO: Update Transition of timeline color from indigo or purplr to sapphire blue */}
+                    <div className={'flex flex-row relative company3'}>
                         <div className={'h-7 w-7 rounded-full marker3 border-5 border-white bg-linear-to-b from-sky-400 to-cyan-200'} />
-                        <div className={'h-full w-1 bg-linear-to-b from-blue-500 to-purple-200 absolute left-3 -z-50'} />
+                        <div className={'h-full w-1 bg-linear-to-b from-blue-500 to-purple-100 absolute left-3 -z-50'} />
                     </div>
                     <div className={'flex flex-col'}>
                         <div className={'my-15 mx-10'}>
@@ -255,7 +255,7 @@ const WorkTimeline: React.FC<WorkTimelineType> = (props) => {
                             </div>
                             {data && (
                                 <div 
-                                    className={'work1 h-auto w-150 font-alan [&>div]:font-gotham [&>div]:text-xl [&>div]:mb-3 [&>div]:font-bold [&>ul]:list-disc [&>ul]:ml-6 [&>ul>li]:mb-1'} 
+                                    className={'work1 tracking-wider h-auto w-150 font-alan [&>div]:font-gotham [&>div]:text-xl [&>div]:mb-3 [&>div]:font-bold [&>div]:tracking-wider [&>ul]:list-disc [&>ul]:ml-6 [&>ul>li]:mb-1'} 
                                     dangerouslySetInnerHTML={{ __html: data[2].first_designation }} 
                                 />
                             )}
