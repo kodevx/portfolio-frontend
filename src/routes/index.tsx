@@ -9,5 +9,6 @@ function RouteComponent() {
   return (
     <div>
       <Home />
-    </div>)
+    </div>
+  )
 }
