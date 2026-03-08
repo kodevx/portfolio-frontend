@@ -16,6 +16,11 @@
   src: url('/Fonts/AlanSans/AlanSans-Regular.otf')
 }
 
+@font-face {
+  font-family: "Ethereal";
+  src: url('/Fonts/Ethereal/Ethereal-Thin.otf'), 
+}
+
 @layer components {
 
   /*     Work Life Page Styles    */
