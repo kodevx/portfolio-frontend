@@ -1,0 +1,1 @@
+export const isDesktop = !!(window.screen.width > 1024)
