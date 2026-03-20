@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkLifeIndexRouteImport } from './routes/work-life/index'
 import { Route as SnapsIndexRouteImport } from './routes/snaps/index'
+import { Route as PersonalProjectsIndexRouteImport } from './routes/personal-projects/index'
 import { Route as ContactIndexRouteImport } from './routes/contact/index'
 import { Route as BlogsIndexRouteImport } from './routes/blogs/index'
 import { Route as BlogsAddRouteImport } from './routes/blogs/add'
@@ -30,6 +31,11 @@ const WorkLifeIndexRoute = WorkLifeIndexRouteImport.update({
 const SnapsIndexRoute = SnapsIndexRouteImport.update({
   id: '/snaps/',
   path: '/snaps/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalProjectsIndexRoute = PersonalProjectsIndexRouteImport.update({
+  id: '/personal-projects/',
+  path: '/personal-projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactIndexRoute = ContactIndexRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/blogs/add': typeof BlogsAddRoute
   '/blogs': typeof BlogsIndexRoute
   '/contact': typeof ContactIndexRoute
+  '/personal-projects': typeof PersonalProjectsIndexRoute
   '/snaps': typeof SnapsIndexRoute
   '/work-life': typeof WorkLifeIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/blogs/add': typeof BlogsAddRoute
   '/blogs': typeof BlogsIndexRoute
   '/contact': typeof ContactIndexRoute
+  '/personal-projects': typeof PersonalProjectsIndexRoute
   '/snaps': typeof SnapsIndexRoute
   '/work-life': typeof WorkLifeIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/blogs/add': typeof BlogsAddRoute
   '/blogs/': typeof BlogsIndexRoute
   '/contact/': typeof ContactIndexRoute
+  '/personal-projects/': typeof PersonalProjectsIndexRoute
   '/snaps/': typeof SnapsIndexRoute
   '/work-life/': typeof WorkLifeIndexRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/blogs/add'
     | '/blogs'
     | '/contact'
+    | '/personal-projects'
     | '/snaps'
     | '/work-life'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/blogs/add'
     | '/blogs'
     | '/contact'
+    | '/personal-projects'
     | '/snaps'
     | '/work-life'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/blogs/add'
     | '/blogs/'
     | '/contact/'
+    | '/personal-projects/'
     | '/snaps/'
     | '/work-life/'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   BlogsAddRoute: typeof BlogsAddRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   ContactIndexRoute: typeof ContactIndexRoute
+  PersonalProjectsIndexRoute: typeof PersonalProjectsIndexRoute
   SnapsIndexRoute: typeof SnapsIndexRoute
   WorkLifeIndexRoute: typeof WorkLifeIndexRoute
 }
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/snaps'
       fullPath: '/snaps'
       preLoaderRoute: typeof SnapsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal-projects/': {
+      id: '/personal-projects/'
+      path: '/personal-projects'
+      fullPath: '/personal-projects'
+      preLoaderRoute: typeof PersonalProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact/': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsAddRoute: BlogsAddRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   ContactIndexRoute: ContactIndexRoute,
+  PersonalProjectsIndexRoute: PersonalProjectsIndexRoute,
   SnapsIndexRoute: SnapsIndexRoute,
   WorkLifeIndexRoute: WorkLifeIndexRoute,
 }
