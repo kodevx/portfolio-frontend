@@ -11,9 +11,9 @@ const Projects = (props) => {
     } = props;
 
     return (
-        <div className={'col-span-2'}>
-            <div className={`flex ${id % 2 ? 'justify-end': 'justify-start'}`}>
-                <div className={'flex flex-col p-10 shadow-2xl rounded-lg'}>
+        <div className={'project-cards col-span-2'}>
+            <div className={`flex ${id % 2 ? 'md:justify-center xl:justify-end': 'md:justify-center xl:justify-start'}`}>
+                <div className={'flex flex-col p-10 shadow-2xl rounded-lg bg-white'}>
                     <div>
                         <a href={link}>
                             <img 
@@ -23,7 +23,7 @@ const Projects = (props) => {
                             />
                         </a>
                     </div>
-                    <div className={'mt-8 scale-z-100'}>
+                    <div className={'mt-8'}>
                         <div className={'mb-2 font-ethereal text-3xl tracking-widest'}>{title.toUpperCase()}</div>
                         <div className={'mb-2 font-alan text-2 tracking-widest'}>{short_description}</div>
                     </div>

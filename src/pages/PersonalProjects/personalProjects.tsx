@@ -1,9 +1,9 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import Projects from './components/projects';
-
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isDesktop } from '../../utils/screenUtils';
 
 import project_image from './painting.jpg';
 
@@ -29,11 +29,29 @@ const PersonalProjects = () => {
             scrollTrigger: {
                 scrub: true,
                 trigger: ".content",
-                start: "top 55%",
-                end: "bottom bottom",
-                markers: true
+                start: isDesktop ? "top 55%" : "top 20%",
+                end: isDesktop ? "bottom bottom" :"bottom 87%",
+                markers: true,
+                invalidateOnRefresh: true
             }
         });
+
+        gsap.fromTo('.project-cards', {
+                yPercent: '0',
+                opacity: 0,
+                scrollTrigger: {
+                    trigger: '.content',
+                    start: "40% 30%",
+                    end: "bottom bottom",
+                    markers: true
+                }
+            },{
+                yPercent: '2',
+                duration: 0.8,
+                opacity: 1,
+                ease: 'power1.inOut'
+            })
+
     }, []);
 
     const projectElements = 
@@ -48,17 +66,18 @@ const PersonalProjects = () => {
     return (
         <div className={'relative'}>
             <div className={'content'}>
-                <div className={'flex justify-center font-gotham text-4xl'}>
-                    <div className={'m-20'}>
-                        <span className={'mr-7'}>P E R S O N A L</span>
-                        <span>P R O J E C T S</span>
+                <div className={'flex justify-center font-gotham xs:text-sm sm:text-md md:text-2xl xl:text-4xl'}>
+                    <div className={'m-15 xl:m-25 '}>
+                        <span className={'mb-24 tracking-wide'}>P E R S O N A L</span>
+                        <br/>
+                        <span className={'tracking-wide'}>P R O J E C T S</span>
                     </div>
                 </div>
-                <div className={'grid grid-cols-2 gap-20 z-40 m-20'}>
+                <div className={'grid grid-cols-2 gap-20 lg:m-15 xl:m-20'}>
                     {projectElements}
                 </div>
             </div>
-            <div className={'svg-container absolute top-0 right-0 -z-30'}>
+            <div className={'hidden sm:block svg-container absolute sm:top-10 top-0 right-0 -z-100'}>
                 <svg 
                     className={"svg-icon"} 
                     width={"1600"} 
@@ -70,7 +89,7 @@ const PersonalProjects = () => {
                     <path 
                         d={"M3635.87 200.049C1871.42 660.059 -44.0017 583.632 225.511 1723.73C495.024 2863.82 4091.96 2395 3988.31 3599.02C3884.65 4803.04 225.509 4323.57 380.998 5495.63C536.487 6667.68 3884.65 6081.66 4081.6 6987.34C4278.55 7893.02 2246.85 7424.2 1790.75 8479.05"} 
                         stroke={"#32D591"}
-                        stroke-width={"250"}
+                        stroke-width={isDesktop ? "350" : "230"}
                         stroke-linecap={"round"}
                     />
                 </svg>
