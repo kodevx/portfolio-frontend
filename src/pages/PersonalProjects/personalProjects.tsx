@@ -1,22 +1,25 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
 import Projects from './components/projects';
+
 import { isDesktop } from '../../utils/screenUtils';
 
-import project_image from './painting.jpg';
+import type { ProjectType } from './types/personalProjectsType';
+
+import usePersonalProjects from './hooks/usePersonalProjects';
+
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PersonalProjects = () => {
     
+    // GSAP SVG Line Path Animations
     useGSAP(() => {
         const svg = document.querySelector(".svg-icon");
-        let path = svg?.querySelector("path");
+        const path = svg?.querySelector("path");
     
         const pathLength = path?.getTotalLength();
-        console.log("pathLength: ",pathLength);
     
         gsap.set(path, { strokeDasharray: pathLength });
     
@@ -54,12 +57,20 @@ const PersonalProjects = () => {
 
     }, []);
 
+    const { 
+        isLoading,
+        projectsList    
+    } = usePersonalProjects();
+    
+    console.log("project List : ",projectsList);
+
     const projectElements = 
-        projects && 
-        projects.map(project => (
+        projectsList && 
+        projectsList.map((project: ProjectType, index: number) => (
             <Projects 
                 key={project.id}
                 {...project}
+                position={index + 1}
             />
         ));
 
@@ -99,30 +110,4 @@ const PersonalProjects = () => {
 }
 
 export default PersonalProjects;
-
-const projects = [{
-        id: 1,
-        link: '',
-        image_link: project_image,
-        title: 'Occulto',
-        short_description: 'A Caesar cipher project that encrypts/decrypts any text'
-},{
-        id: 2,
-        link: '',
-        image_link: project_image,
-        title: 'Occulto',
-        short_description: 'A Caesar cipher project that encrypts/decrypts any text'
-},{
-        id: 3,
-        link: '',
-        image_link: project_image,
-        title: 'Occulto',
-        short_description: 'A Caesar cipher project that encrypts/decrypts any text'
-},{
-        id: 4,
-        link: '',
-        image_link: project_image,
-        title: 'Occulto',
-        short_description: 'A Caesar cipher project that encrypts/decrypts any text'
-}]
 
