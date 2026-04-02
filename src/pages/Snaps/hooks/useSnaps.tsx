@@ -20,6 +20,8 @@ const useSnaps = () => {
     useEffect(() => {
         setImages(data)
     }, [data])
+
+    console.log("images: ",images);
     
     return {
         isLoading,

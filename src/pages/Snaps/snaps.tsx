@@ -21,7 +21,7 @@ const Snaps = () => {
                 scrollTrigger: {
                     trigger: isDesktop ? '.snap-images' : null,
                     start: "top 15%",
-                    end: () => `+=${images.length * IMAGE_MIN_WIDTH}`,
+                    end: () => `+=${10 * IMAGE_MIN_WIDTH}`,
                     scrub: true,
                     pin: true,
                     markers: true
@@ -36,11 +36,11 @@ const Snaps = () => {
         imageData 
     } = useSnaps();
 
-    // console.log("ImageData: ",imageData);
+    console.log("ImageData: ",imageData);
 
     const imageListElements = 
         imageData && 
-        imageData.length && 
+        imageData.length > 0 && 
         imageData.map(imageDetails => 
             <ImageBlock
                 key={imageDetails.id}
