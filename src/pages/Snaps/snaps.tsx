@@ -9,6 +9,7 @@ import useSnaps from './hooks/useSnaps';
 import ImageBlock from './components/imageBlock';
 
 const IMAGE_MIN_WIDTH = 280;
+const IMAGES_LENGTH = 10;
 
 const Snaps = () => {
 
@@ -21,7 +22,7 @@ const Snaps = () => {
                 scrollTrigger: {
                     trigger: isDesktop ? '.snap-images' : null,
                     start: "top 15%",
-                    end: () => `+=${10 * IMAGE_MIN_WIDTH}`,
+                    end: () => `+=${IMAGES_LENGTH * IMAGE_MIN_WIDTH}`,
                     scrub: true,
                     pin: true,
                     markers: true
