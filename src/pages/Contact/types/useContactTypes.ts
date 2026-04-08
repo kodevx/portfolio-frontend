@@ -1,7 +1,7 @@
 export interface Contact {
     id: number,
     emailId: string,
-    mobileNumber: string | null
+    mobileNumber?: string | null
 }
 
 export interface useContactType {
