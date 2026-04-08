@@ -1,3 +1,4 @@
+import LoadingPage from '../../components/common/LoadingPage';
 import useContact from './hooks/useContact';
 import MailIcon from './icons/sendMessage.png';
 
@@ -12,7 +13,9 @@ const Contact = (props) => {
     console.log("contactData: ",contactData);
 
     if(isLoading || !contactData) {
-        return 'shimmer...';
+        return (
+            <LoadingPage />
+        )
     }
 
     return (    
