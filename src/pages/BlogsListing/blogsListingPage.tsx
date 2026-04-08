@@ -1,17 +1,15 @@
-import { useMemo } from 'react';
-
-import Categories from '../../components/common/Categories';
-import FeaturedBlog from './components/featuredBlog';
-import BlogsCard from './components/blogCard';
-import Shimmer from './shimmers';
+import React from 'react';
 
 import useBlogsListing from './hooks/useBlogsListing';
+import LoadingPage from '../../components/common/LoadingPage';
+import BlogTimeline from './components/BlogTimeline';
+import Shimmer from './shimmers';
 
-const BlogsListing = props => {
+const BlogsListing = () => {
 
     const { 
         blogs,
-        isError,
+        // isError,
         isLoading,
         categories,
         activeCategoryId,
@@ -20,53 +18,19 @@ const BlogsListing = props => {
 
     if(isLoading) {
         return (
-            <Shimmer />
-        );
-    } else if(isError) {
-        return 'error ...';
+            <Shimmer/>
+        )
     }
 
-
-    const blogPosts = useMemo(
-        () => {
-            return blogs && 
-                   blogs.length > 0 && 
-                   blogs.slice(1).map((blog) => (
-                     <BlogsCard key={blog.id} {...blog} />
-                   ));
-        },
-        [blogs]
-    );
-
     return (
-        <div className='font-gotham'>
-            <div className={'font-bold text-7xl flex flex-row justify-center tracking-widest'}>
-                <span>
-                    BLOGS
-                </span>
-            </div>
-            <div className={'flex flex-row justify-center mt-15 mb-12'}>
-                {categories && (
-                    <Categories 
-                        categories={categories} 
-                        activeCategoryId={activeCategoryId} 
-                        handleCategoryId={handleCategoryId}
-                    />
-                )}
-            </div>
-            {blogs && blogs.length > 0 ? (
-                <>
-                    <div className={'my-20'}>
-                        <FeaturedBlog data={blogs[0]} />
-                    </div>
-                    <div className='flex justify-center items-center'>
-                        <div className='grid grid-cols-1 lg:grid-cols-3 gap-15 lg:gap-20'>
-                            {blogPosts}
-                        </div>
-                    </div>
-                </>
-            ) : 'shimmer...'}
-        </div>
+        <React.Fragment>
+            <BlogTimeline
+                blogs={blogs}
+                categories={categories}
+                activeCategoryId={activeCategoryId}
+                handleCategoryId={handleCategoryId}
+            />
+        </React.Fragment>
     )
 }
 

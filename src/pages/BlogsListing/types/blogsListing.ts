@@ -29,3 +29,10 @@ export interface useBlogsListingType {
     categories: Category[] | null
     handleCategoryId: (id: number) => void
 }
+
+export interface BlogTimelineType {
+    blogs: Blogs[] | null
+    activeCategoryId: number
+    categories: Category[] | null
+    handleCategoryId: (id: number) => void
+}
