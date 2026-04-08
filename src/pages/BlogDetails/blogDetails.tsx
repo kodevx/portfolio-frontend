@@ -23,7 +23,7 @@ const BlogDetails: React.FC<BlogDetailsType> = ({ id }) => {
         <div>
             <div className={'flex flex-col items-center justify-center'}>
                 <div className='mx-5 sm:mx-10 lg:mx-30 xl:mx-60 flex flex-col items-center justify-center mb-20'>
-                    <div className='text-5xl md:text-6xl lg:text-7xl tracking-normal font-gotham'>{blogData.title}</div>
+                    <div className='text-5xl md:text-6xl lg:text-7xl tracking-normal font-alan font-extrabold'>{blogData.title}</div>
                     <div className={'text-2xl mt-15 font-louis'}>{blogData.short_description}</div>
                 </div>
                 <img src={blogData.image_url} className='w-10/12 h-96' />
