@@ -2,6 +2,7 @@ import React from 'react';
 
 import useWorkLife from './hooks/useWorkLife';
 import WorkTimeline from './components/WorkTimeline';
+import LoadingPage from '../../components/common/LoadingPage';
 
 const WorkLifePage = () => {
 
@@ -12,7 +13,9 @@ const WorkLifePage = () => {
     } = useWorkLife();
 
     if(isLoading && !data) {
-        return 'Loading...';         // TODO: Add Loading Shimmer
+        return (
+            <LoadingPage />
+        );         
     }
 
     return (
