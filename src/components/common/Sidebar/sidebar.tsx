@@ -31,7 +31,7 @@ const Sidebar: React.FC<SidebarType> = (props) => {
             <Button
                 type={'button'}
                 handleClick={handleSidebar}
-                style={'flex justify-center items-center border-1 border-black rounded-full h-20 w-20 cursor-pointer'}
+                style={'flex justify-center items-center h-20 w-20 cursor-pointer'}
             >
                 <img src={HamburgerIcon} className={'h-10 w-10'} />
             </Button>
