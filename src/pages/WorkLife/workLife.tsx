@@ -2,6 +2,9 @@ import React from 'react';
 
 import useWorkLife from './hooks/useWorkLife';
 import WorkTimeline from './components/WorkTimeline';
+import WorkTimelineMobile from './components/WorkTimelineMobile';
+import LoadingPage from '../../components/common/LoadingPage';
+import { isDesktop } from '../../utils/screenUtils';
 
 const WorkLifePage = () => {
 
@@ -12,12 +15,18 @@ const WorkLifePage = () => {
     } = useWorkLife();
 
     if(isLoading && !data) {
-        return 'Loading...';         // TODO: Add Loading Shimmer
+        return (
+            <LoadingPage />
+        );         
     }
 
     return (
         <React.Fragment>
-            <WorkTimeline data={data} />
+            {isDesktop ? (
+                <WorkTimeline data={data} />
+            ) : (
+                <WorkTimelineMobile data={data} />
+            )}
         </React.Fragment>
     )
 }

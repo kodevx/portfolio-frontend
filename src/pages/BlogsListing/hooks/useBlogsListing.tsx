@@ -23,7 +23,7 @@ const useBlogsListing = (): useBlogsListingType => {
     const [blogs , setBlogs] = React.useState<Blogs[] | null>(null);
 
     const [activeCategoryId , setActiveCategoryId] = React.useState<number>(0);
-    const [categories, setCategories] = React.useState<Category[] | null>(INITIAL_CATEGORIES_DATA);
+    const [categories, setCategories] = React.useState<Category[] | null>(null);
 
     const { 
         data: blogsData,
@@ -52,7 +52,7 @@ const useBlogsListing = (): useBlogsListingType => {
     useEffect(
         () => {
             if(blogCategoriesData && blogCategoriesData.length > 0) {
-                setCategories(prevState => [...prevState, ...blogCategoriesData])
+                setCategories([...INITIAL_CATEGORIES_DATA, ...blogCategoriesData]);
             }
         }, 
         [blogCategoriesData]
