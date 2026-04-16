@@ -1,16 +1,21 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Projects from './components/projects';
-
 import { isDesktop } from '../../utils/screenUtils';
-
 import type { ProjectType } from './types/personalProjectsType';
+
+import Projects from './components/projects';
+import JobRoles from './components/jobRoles';
 
 import usePersonalProjects from './hooks/usePersonalProjects';
 
-
 gsap.registerPlugin(ScrollTrigger);
+
+const JOB_ROLES = [
+    { id: '1', designation: 'My Interest are mostly...' }, 
+    { id: '2', designation: '🕸️ W E B - D E V E L O P M E N T 🛠️' }, 
+    { id: '3', designation: '🧑🏻‍💻 C Y B E R  S E C U R I T Y  🫆' }
+];
 
 const PersonalProjects = () => {
     
@@ -105,6 +110,9 @@ const PersonalProjects = () => {
                     />
                 </svg>
             </div>
+            <div className={'mt-40'}>
+                <JobRoles roles={JOB_ROLES} />
+            </div>  
         </div>
     )
 }

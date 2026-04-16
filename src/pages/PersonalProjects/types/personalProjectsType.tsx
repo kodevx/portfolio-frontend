@@ -6,3 +6,11 @@ export interface ProjectType {
     link: string
     position: number
 }
+export interface RolesType {
+    id: string | number,
+    designation: string
+}
+
+export interface JobRolesTypes {
+    roles: RolesType[]
+}

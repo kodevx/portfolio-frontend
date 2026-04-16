@@ -9,8 +9,8 @@ import type { HoverTextAnimateProps } from './types/hoverTextAnimate';
 const HoverTextAnimate: React.FC<HoverTextAnimateProps> = (props) => {
     
     const { 
-        initialText, 
-        hoverText 
+        hoverText, 
+        initialText 
     } = props;
 
     let initialTextSplit;
@@ -50,7 +50,7 @@ const HoverTextAnimate: React.FC<HoverTextAnimateProps> = (props) => {
     
     return (
         <div
-            className={'hover-text-container'}
+            className={'hover-text-container will-change-transform'}
             onMouseLeave={handleOnMouseLeave}
             onMouseOver={handleOnMouseOver}
         >

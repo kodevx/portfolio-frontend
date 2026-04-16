@@ -1,4 +1,3 @@
-import React from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { SplitText } from 'gsap/all';
@@ -52,7 +51,7 @@ const Home = () => {
     }, []);
 
     return (
-        <div className={'flex justify-center items-center h-200'}>
+        <div className={'flex flex-col justify-center items-center h-screen box-border'}>
             <section className={'font-gotham flex flex-col justify-center items-center'}>
                 <div>
                     <img src={dp_image} className={'dpImage h-70 w-70 rounded-full'} alt={'dp-image'} />    
