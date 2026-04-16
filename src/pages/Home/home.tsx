@@ -1,18 +1,9 @@
-import React from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { SplitText } from 'gsap/all';
 
-import JobRoles from './components/jobRoles';
-
 import dp_image from './icons/dp_image.jpeg';
 import HoverTextAnimate from '../../components/common/HoverTextAnimate';
-
-const JOB_ROLES = [
-    { id: '1', designation: 'My Interest are mostly...' }, 
-    { id: '2', designation: '🕸️ W E B - D E V E L O P M E N T 🛠️' }, 
-    { id: '3', designation: '🧑🏻‍💻 C Y B E R  S E C U R I T Y  🫆' }
-];
 
 const Home = () => {
 
