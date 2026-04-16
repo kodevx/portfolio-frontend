@@ -16,7 +16,7 @@ const Main: React.FC<MainProps> = (props) => {
     gsap.ticker.lagSmoothing(0);
 
     return (
-        <main className={'box-border border-2 border-purple-600 m-10'}>
+        <main className={'box-border m-10'}>
             {props.children}
         </main>
     )

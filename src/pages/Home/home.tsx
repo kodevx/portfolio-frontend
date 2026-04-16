@@ -51,7 +51,7 @@ const Home = () => {
     }, []);
 
     return (
-        <div className={'flex flex-col justify-center items-center h-screen box-border'}>
+        <div className={'flex flex-col justify-center items-center box-border h-screen'}>
             <section className={'font-gotham flex flex-col justify-center items-center'}>
                 <div>
                     <img src={dp_image} className={'dpImage h-70 w-70 rounded-full'} alt={'dp-image'} />    
