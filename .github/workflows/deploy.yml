@@ -12,7 +12,7 @@ jobs:
   build: 
     runs-on: ubuntu-latest
   
-  steps:
+    steps:
     - name: Checkout the Repository
       uses: actions/checkout@v4
 
@@ -20,12 +20,12 @@ jobs:
       uses: actions/setup-node@v4
       with:
           node-version: '22'
-          
+        
     - name: Install Dependencies
-      runs: npm Install
+      run: npm install
 
     - name: Generate Project Build
-      runs: npm run build
+      run: npm run build
 
 
 
