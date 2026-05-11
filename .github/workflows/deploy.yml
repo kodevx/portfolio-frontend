@@ -20,12 +20,12 @@ jobs:
       uses: actions/setup-node@v4
       with:
           node-version: '22'
-        
-    - name: Install Dependencies
-      run: npm install
+          cache: 'yarn'
+    - name: Install Dependencies via yarn
+      run: yarn install
 
-    - name: Generate Project Build
-      run: npm run build
+    - name: Generate Project Build via yarn 
+      run: yarn run build
 
 
 
