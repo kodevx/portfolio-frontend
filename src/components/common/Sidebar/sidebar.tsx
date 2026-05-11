@@ -1,6 +1,4 @@
 import React, { useCallback } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import Button from "../Button";
 
 import CLOSE_ICON from './icons/closeIcon.png';

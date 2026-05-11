@@ -1,7 +1,6 @@
 import React from 'react';
 
 import useBlogsListing from './hooks/useBlogsListing';
-import LoadingPage from '../../components/common/LoadingPage';
 import BlogTimeline from './components/BlogTimeline';
 import Shimmer from './shimmers';
 
@@ -18,7 +17,7 @@ const BlogsListing = () => {
 
     if(isLoading) {
         return (
-            <Shimmer/>
+            <Shimmer />
         )
     }
 

@@ -17,8 +17,8 @@ const JobRoles: React.FC<JobRolesTypes> = (props) => {
 
     useGSAP(() => {
 
-        const titleHeadings = gsap.utils.toArray('.title-container h2');
-        const splits = [];
+        const titleHeadings = gsap.utils.toArray<HTMLHeadingElement>('.title-container h2');
+        const splits: SplitText[] = [];
 
         titleHeadings.forEach((heading) => {
             const split = SplitText.create(heading, {
@@ -34,12 +34,12 @@ const JobRoles: React.FC<JobRolesTypes> = (props) => {
             })
         });
 
-        const titles = gsap.utils.toArray(".title");
+        const titles = gsap.utils.toArray<HTMLElement>(".title");
  
         titles.forEach((title, index) => {
 
             const titleContainer = title.querySelector(".title-container");
-            const titleContainerInitialX = index === 1 ? `-${TITLE_POSTION_X}` : `${TITLE_POSTION_X}`;
+            const titleContainerInitialX: string = index === 1 ? `-${TITLE_POSTION_X}` : `${TITLE_POSTION_X}`;
 
             const split = splits[index];
             const charCount = split.chars.length;
@@ -51,7 +51,7 @@ const JobRoles: React.FC<JobRolesTypes> = (props) => {
                 scrub: 1,
                 markers: true,
                 onUpdate: (self) => {
-                    const titleContainerX = titleContainerInitialX - self.progress * titleContainerInitialX;
+                    const titleContainerX = Number(titleContainerInitialX) - self.progress * Number(titleContainerInitialX);
                     gsap.set(titleContainer, { x: `${titleContainerX}%` });
 
                     split.chars.forEach((char, index) => {
@@ -90,7 +90,7 @@ const JobRoles: React.FC<JobRolesTypes> = (props) => {
     const headingTitles: React.ReactNode | null = 
         roles && roles.length 
             ?   roles.map((role) => (
-                    <div key={role.id} className={`title flex items-center p-20 skew-y-3 ${role.id % 2 === 0 ? 'bg-lime-100': 'bg-yellow-100'}`}>
+                    <div key={role.id} className={`title flex items-center p-20 skew-y-3 ${Number(role.id) % 2 === 0 ? 'bg-lime-100': 'bg-yellow-100'}`}>
                         <div className={'title-container relative h-48 xl:h-72 w-screen flex items-center justify-center will-change-transform'}>
                             <h2 className={'font-gotham lg:text-3xl xl:text-[57px] tracking-widest'}>
                                 {role.designation.toUpperCase()}

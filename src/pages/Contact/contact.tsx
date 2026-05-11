@@ -1,14 +1,13 @@
 import LoadingPage from '../../components/common/LoadingPage';
 import useContact from './hooks/useContact';
 import ContactTimeline from './components/contactTimeline';
-import MailIcon from './icons/sendMessage.png';
 
-const Contact = (props) => {
+const Contact = () => {
 
     const { 
         isLoading,
         contactData,
-        contactDetailsError 
+        // contactDetailsError 
     } = useContact();
 
     console.log("contactData: ",contactData);

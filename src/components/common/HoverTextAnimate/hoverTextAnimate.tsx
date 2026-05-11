@@ -13,8 +13,8 @@ const HoverTextAnimate: React.FC<HoverTextAnimateProps> = (props) => {
         initialText 
     } = props;
 
-    let initialTextSplit;
-    let hoverTextSplit;
+    let initialTextSplit: SplitText;
+    let hoverTextSplit: SplitText;
 
     useGSAP(() => {
         initialTextSplit = new SplitText('.initialText', { type: 'chars, words', autoSplit: true });

@@ -21,8 +21,8 @@ const PersonalProjects = () => {
     
     // GSAP SVG Line Path Animations
     useGSAP(() => {
-        const svg = document.querySelector(".svg-icon");
-        const path = svg?.querySelector("path");
+        const svg = document.querySelector(".svg-icon") as HTMLElement;
+        const path: SVGPathElement | null = svg?.querySelector("path");
     
         const pathLength = path?.getTotalLength();
     
@@ -63,7 +63,7 @@ const PersonalProjects = () => {
     }, []);
 
     const { 
-        isLoading,
+        // isLoading,
         projectsList    
     } = usePersonalProjects();
     
@@ -90,7 +90,7 @@ const PersonalProjects = () => {
                     </div>
                 </div>
                 <div className={'grid grid-cols-2 gap-20 lg:m-15 xl:m-20'}>
-                    {projectElements}
+                    {projectElements ? projectElements : null}
                 </div>
             </div>
             <div className={'hidden sm:block svg-container absolute sm:top-10 top-0 right-0 -z-100'}>
