@@ -7,11 +7,11 @@ import { isMobile } from '../../../utils/screenUtils';
 
 import useHeader from './hooks/useHeader';
 
-const Header: React.FC = (props) => {
+const Header: React.FC = () => {
 
     const { 
         data, 
-        error, 
+        // error, 
         isLoading
     } = useHeader();
     

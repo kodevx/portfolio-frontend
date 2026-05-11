@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
-import type { BlogDataType, ValidationType, BlogSelectOptions } from '../types/addBlogFormTypes';
+import type { BlogDataType, ValidationType, BlogSelectOptions, BlogFormInitialValues } from '../types/addBlogFormTypes';
 import type { Category } from '../../BlogsListing/types/blogsListing';
 
 import { validateTextfield } from '../../../utils/formValidations';
-import { fetchBlogCategories } from '../../BlogsListing/restapi/blogListingRestApi';
+import { fetchBlogCategories } from '../../BlogsListing/restApi/blogListingRestApi.ts';
 
-import { addBlogDetails } from '../restapi/addBlogRestApi';
+import { addBlogDetails } from '../restapi/addBlogRestApi.ts';
 
 const getSelectedCategory = (categories: Category[], categoryId: number) => {
     return categories.find(category => category.id === categoryId);
@@ -19,7 +19,7 @@ const useAddBlogForm = () => {
 
     const [categoryOptions, setCategoryOptions] = useState<BlogSelectOptions[]>(INITIAL_CATEGORIES_OPTIONS);
 
-    const handleValidation = (values) => {
+    const handleValidation = (values: BlogFormInitialValues) => {
         const errors: ValidationType = {};
 
         errors.title = validateTextfield(values.title);
@@ -33,8 +33,8 @@ const useAddBlogForm = () => {
 
     const {  
         data: blogCategoriesData,
-        isPending: isCategoriesLoading,
-        error: categoriesError
+        // isPending: isCategoriesLoading,
+        // error: categoriesError
     } = useQuery({
         queryKey: ['blogCategories'],
         queryFn: () => fetchBlogCategories()
@@ -90,11 +90,12 @@ const useAddBlogForm = () => {
     );
 
     const initialValues = {
-        title: null,
-        shortDescription: null,
-        imageUrl: null,
-        author: null,
-        htmlContent: null
+        title: '',
+        shortDescription: '',
+        imageUrl: '',
+        author: '',
+        htmlContent: '',
+        category: ''
     }
 
     return {

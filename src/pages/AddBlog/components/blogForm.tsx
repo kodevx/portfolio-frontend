@@ -1,11 +1,13 @@
 import { Formik, Field, Form } from "formik";
 
+import type { BlogFormType } from '../types/addBlogFormTypes';
+
 import Button from "../../../components/common/Button";
 import Select from "../../../components/common/Select";
 
 import { validateTextfield, validateImageUrl } from '../../../utils/formValidations';
 
-const AddBlogForm = (props) => {
+const BlogForm: React.FC<BlogFormType> = (props) => {
 
     const { 
         categoryOptions,
@@ -22,9 +24,7 @@ const AddBlogForm = (props) => {
             <Formik
                 initialValues={initialValues}
                 validate={handleValidation}
-                onSubmit={async (values) => {
-                    await handleSubmit(values);
-                }}
+                onSubmit={(values) => handleSubmit(values)}
             >
                 {({ touched, errors, isValidating, handleChange, handleBlur }) => (
                     <Form className={"flex flex-col justify-center items-center font-alan"}>
@@ -112,4 +112,4 @@ const AddBlogForm = (props) => {
     )
 }
 
-export default AddBlogForm;
+export default BlogForm;

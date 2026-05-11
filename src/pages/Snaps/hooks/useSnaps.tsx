@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { ImageType } from '../types/snaps';
 
@@ -10,8 +10,8 @@ const useSnaps = () => {
 
     const { 
         data,
-        loading: isLoading,
-        error
+        isLoading,
+        // error
     } = useQuery({
         queryKey: ['snap-page'],
         queryFn: () => handleFetchSnapsData()
