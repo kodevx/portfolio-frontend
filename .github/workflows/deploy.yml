@@ -29,11 +29,5 @@ jobs:
     - name: Install Dependencies
       run: yarn install --frozen-lockfile
 
-    - name: Debug REST API file
-      run: find src/pages -name "*blog*"
-
     - name: Generate Project Build
       run: yarn build
-
-
-
