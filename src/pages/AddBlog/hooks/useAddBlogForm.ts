@@ -7,7 +7,7 @@ import type { Category } from '../../BlogsListing/types/blogsListing';
 import { validateTextfield } from '../../../utils/formValidations';
 import { fetchBlogCategories } from '../../BlogsListing/restApi/blogListingRestApi.ts';
 
-import { addBlogDetails } from '../restapi/addBlogRestApi.ts';
+import { addBlogDetails } from '../restApi/addBlogRestApi.ts';
 
 const getSelectedCategory = (categories: Category[], categoryId: number) => {
     return categories.find(category => category.id === categoryId);
