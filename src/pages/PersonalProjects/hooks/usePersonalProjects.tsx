@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { handleFetchPersonalProjects } from '../restapiiii/personalProjectsRestApi';
+import { handleFetchPersonalProjects } from '../restApi/personalProjectsRestApi';
 
 import type { ProjectType } from '../types/personalProjectsType';
 
