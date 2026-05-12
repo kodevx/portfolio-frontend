@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { ImageType } from '../types/snaps';
 
-import { handleFetchSnapsData } from '../RESTAPI/snapsRestApi';
+import { handleFetchSnapsData } from '../restapiii/snapsRestApi';
 
 const useSnaps = () => {
 

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import type { useWorkLifeType } from '../types/worklife';
 
-import { handleFetchWorkLife } from '../RESTAPI/workLifeApi';
+import { handleFetchWorkLife } from '../restapiii/workLifeApi';
 
 const useWorkLife = (): useWorkLifeType => {
 
