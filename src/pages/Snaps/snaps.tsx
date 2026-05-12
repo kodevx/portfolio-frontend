@@ -33,7 +33,7 @@ const Snaps = () => {
     );
 
     const { 
-        isLoading,
+        // isLoading,
         imageData 
     } = useSnaps();
 

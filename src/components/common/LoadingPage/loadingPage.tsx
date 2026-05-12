@@ -1,7 +1,7 @@
 import gsap from 'gsap'; 
 import { useGSAP } from '@gsap/react';
 
-const LoadingPage = (props) => {
+const LoadingPage = () => {
 
     useGSAP(() => {
         gsap.to('.bounce-ball', {

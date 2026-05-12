@@ -119,7 +119,7 @@ const BlogsDetailsTimeline: React.FC<BlogDetailsTimelineType> = (props) => {
                 <div className={'blog-author mb-5'}>
                     <span className={'blog-author mr-2'}>By {blogData.author}</span>
                 </div>
-                <div className={'font-louis text-xl text-justify [&_p]:mb-10'} dangerouslySetInnerHTML={{ __html: blogData.html_content }} />
+                <div className={'font-louis text-xl text-justify [&_p]:mb-10'} dangerouslySetInnerHTML={{ __html: blogData.html_content ?? "" }} />
             </div>
         </div>
     )

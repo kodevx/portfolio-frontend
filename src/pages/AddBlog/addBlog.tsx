@@ -17,7 +17,7 @@ const AddBlogForm = () => {
                 initialValues={initialValues}
                 categoryOptions={categoryOptions}
                 handleSubmit={handleFormValues}
-                validateTextField={handleValidation}
+                handleValidation={handleValidation}
             />
         </div>
     )

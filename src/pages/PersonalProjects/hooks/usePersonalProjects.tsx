@@ -1,17 +1,17 @@
 import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { handleFetchPersonalProjects } from '../restapi/personalProjectsRestApi';
+import { handleFetchPersonalProjects } from '../restApi/personalProjectsRestApi';
 
-import type { PersonalProject } from '../types/personalProjectsType';
+import type { ProjectType } from '../types/personalProjectsType';
 
 const usePersonalProjects = () => {
 
-    const [projectsList, setProjectsList] = React.useState<PersonalProject | void>();
+    const [projectsList, setProjectsList] = React.useState<ProjectType[] | void>();
 
     const { 
         data,      
-        loading: isLoading,
-        error: personalProjectsError
+        isLoading,
+        // error: personalProjectsError
     } = useQuery({
         queryKey: ['personal-projects'],
         queryFn: () => handleFetchPersonalProjects()

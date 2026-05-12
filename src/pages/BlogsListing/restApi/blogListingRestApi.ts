@@ -9,8 +9,8 @@ export const fetchBlogs = async (categoryId: number) => {
         })
         .then(({ data }) => (
             data
-        )).catch(error => {
-            console.log("Fetch Blogs Data Error!")
+        )).catch((error) => {
+            console.log("Fetch Blogs Data Error!", error)
         });
         
 }

@@ -10,7 +10,7 @@ const WorkLifePage = () => {
 
     const { 
         data,
-        error,
+        // error,
         isLoading
     } = useWorkLife();
 

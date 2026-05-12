@@ -17,6 +17,16 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
         const titleSplit = new SplitText('.work-title', { type: 'chars, words' });
         const majorsTitleSplit = new SplitText('.majors-title', { type: 'chars, words' });
 
+        const work1flowElement: HTMLElement = document.querySelector(".work1-flow") as HTMLElement;
+        const company1Element: HTMLElement = document.querySelector(".company1") as HTMLElement;
+
+        const work2flowElement: HTMLElement = document.querySelector(".work2-flow") as HTMLElement;
+        const company2Element: HTMLElement | null = document.querySelector(".company2") as HTMLElement;
+
+                
+        const work3flowElement: HTMLElement = document.querySelector(".work3-flow") as HTMLElement;
+        const company3Element: HTMLElement | null = document.querySelector(".company3") as HTMLElement;
+
         const historyTimeline = gsap.timeline({
             scrollTrigger: '.history-root'
         })
@@ -47,7 +57,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                 scrollTrigger: {
                     trigger: '.marker1',
                     start: "top 30%",
-                    end: () => `+=${document.querySelector(".work1-flow").offsetHeight}`
+                    end: () => `+=${work1flowElement.offsetHeight}`
                 }
             },{
                 yPercent: '1',
@@ -62,7 +72,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                     pin: true,
                     start: "top 38%",
                     pinType: "transform",
-                    end: () => `+=${document.querySelector(".company1").offsetHeight}`
+                    end: () => `+=${company1Element.offsetHeight}`
                 }
             })
             .fromTo('.work2-flow', {
@@ -86,7 +96,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                 scrollTrigger: {
                     trigger: '.marker2',
                     start: "top 30%",
-                    end: () => `+=${document.querySelector(".work2-flow").offsetHeight}`
+                    end: () => `+=${work2flowElement.offsetHeight}`
                 }
             },{
                 yPercent: '1',
@@ -101,7 +111,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                     pin: true,
                     start: "top 38%",
                     pinType: "transform",
-                    end: () => `+=${document.querySelector(".company2").offsetHeight}`
+                    end: () => `+=${company2Element.offsetHeight}`
                 }
             })
             .fromTo('.work3-flow', {
@@ -125,7 +135,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                 scrollTrigger: {
                     trigger: '.work3-flow',
                     start: "top 20%",
-                    end: () => `+=${document.querySelector(".work3-flow").offsetHeight}`
+                    end: () => `+=${work3flowElement.offsetHeight}`
                 }
             },{
                 yPercent: '1',
@@ -140,7 +150,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                     pin: true,
                     pinType: "transform",
                     start: "top 40%",
-                    end: () => `+=${document.querySelector(".company3").offsetHeight}`
+                    end: () => `+=${company3Element.offsetHeight}`
                 }
             })
             .fromTo(majorsTitleSplit.chars, {
@@ -184,15 +194,15 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                                         <>
                                             <div 
                                                 className={'mb-5 [&>div]:font-gotham [&>div]:text-xl [&>div]:mb-3 [&>div]:font-bold [&>ul]:list-disc [&>ul]:ml-6 [&>ul>li]:mb-3'} 
-                                                dangerouslySetInnerHTML={{ __html: data[0].third_designation }} 
+                                                dangerouslySetInnerHTML={{ __html: data[0].third_designation ?? "" }} 
                                             />
                                             <div 
                                                 className={'mb-5 [&>div]:font-gotham [&>div]:text-xl [&>div]:mb-3 [&>div]:font-bold [&>ul]:list-disc [&>ul]:ml-6 [&>ul>li]:mb-3'} 
-                                                dangerouslySetInnerHTML={{ __html: data[0].second_designation }} 
+                                                dangerouslySetInnerHTML={{ __html: data[0].second_designation ?? "" }} 
                                             />
                                             <div 
                                                 className={'mb-5 [&>div]:font-gotham [&>div]:text-xl [&>div]:mb-3 [&>div]:font-bold [&>ul]:list-disc [&>ul]:ml-6 [&>ul>li]:mb-3'} 
-                                                dangerouslySetInnerHTML={{ __html: data[0].first_designation }} 
+                                                dangerouslySetInnerHTML={{ __html: data[0].first_designation ?? "" }} 
                                             />
                                         </>
                                     )}

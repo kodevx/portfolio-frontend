@@ -6,10 +6,10 @@ import { useGSAP } from '@gsap/react';
 import type { Contact } from '../types/useContactTypes';
 
 
-const ContactTimeline:React.FC<Contact> = (props) => {
+const ContactTimeline: React.FC<Contact> = (props) => {
 
     const { 
-        id,
+        // id,
         emailId
     } = props;
 

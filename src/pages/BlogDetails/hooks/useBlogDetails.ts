@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import type { Blogs } from '../../BlogsListing/types/blogsListing';
+import type { useBlogDetailsType } from '../types/blogDetails';
 
 import { fetchBlogDetails } from '../restApi/blogDetailsRestApi';
 
-const useBlogDetails = (props) => {
+const useBlogDetails = (props: useBlogDetailsType) => {
 
     const { blogId } = props;
     const [blogData, setBlogData] = useState<Blogs | null>(null);
