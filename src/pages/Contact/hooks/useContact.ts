@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
-import { handleFetchContactDetails } from '../restApii/contactRestApi';
+import { handleFetchContactDetails } from '../restApi/contactRestApi';
 
 import type { Contact, useContactType } from '../types/useContactTypes';
 
