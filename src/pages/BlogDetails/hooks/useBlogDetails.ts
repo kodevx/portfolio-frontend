@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { Blogs } from '../../BlogsListing/types/blogsListing';
 import type { useBlogDetailsType } from '../types/blogDetails';
 
-import { fetchBlogDetails } from '../restApii/blogDetailsRestApi';
+import { fetchBlogDetails } from '../restApi/blogDetailsRestApi';
 
 const useBlogDetails = (props: useBlogDetailsType) => {
 
