@@ -5,7 +5,7 @@ import type { BlogDataType, ValidationType, BlogSelectOptions, BlogFormInitialVa
 import type { Category } from '../../BlogsListing/types/blogsListing';
 
 import { validateTextfield } from '../../../utils/formValidations';
-import { fetchBlogCategories } from '../../BlogsListing/restApi/blogListingRestApi.ts';
+import { fetchBlogCategories } from '../../BlogsListing/restapi/blogListingRestApi.ts';
 
 import { addBlogDetails } from '../restapi/addBlogRestApi.ts';
 

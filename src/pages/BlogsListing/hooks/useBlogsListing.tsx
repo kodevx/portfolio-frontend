@@ -10,7 +10,7 @@ import type {
 import { 
     fetchBlogs, 
     fetchBlogCategories 
-} from '../restApi/blogListingRestApi.ts';
+} from '../restapi/blogListingRestApi.ts';
 
 const INITIAL_CATEGORIES_DATA = [{
     id: 0,
