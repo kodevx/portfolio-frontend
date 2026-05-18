@@ -1,0 +1,45 @@
+# This workflow will build the vite based app
+
+name: CI Vite Project
+
+on:
+  push: 
+    branches: [ "develop" ]
+  pull_request: 
+    branches: [ "develop" ]
+
+jobs: 
+  build: 
+    runs-on: ubuntu-latest
+  
+    steps:
+    - name: Checkout the Repository
+      uses: actions/checkout@v4
+
+      
+    - name: Setup Node.js 22
+      uses: actions/setup-node@v4
+      with:
+          node-version: '22'
+          cache: 'yarn'
+          
+    - name: Install Yarn 1
+      run: npm install -g yarn@1.22.22
+
+    - name: Install Dependencies
+      run: yarn install --frozen-lockfile
+
+    - name: Generate Project Build
+      run: yarn build
+
+    - name: Build & Push Docker Image
+      uses: mr-smithers-excellent/docker-build-push@v6
+      with:
+        image: ${{ secrets.DOCKER_USERNAME }}/portfolio-front-end
+        tags: latest
+        registry: docker.io
+        dockerfile: Dockerfile
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+
+        
