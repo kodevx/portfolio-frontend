@@ -49,7 +49,7 @@ const JobRoles: React.FC<JobRolesTypes> = (props) => {
                 start: "top 90%",
                 end: "top -55%",
                 scrub: 1,
-                markers: true,
+                markers: false,
                 onUpdate: (self) => {
                     const titleContainerX = Number(titleContainerInitialX) - self.progress * Number(titleContainerInitialX);
                     gsap.set(titleContainer, { x: `${titleContainerX}%` });
