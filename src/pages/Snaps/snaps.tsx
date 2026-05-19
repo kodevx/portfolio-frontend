@@ -8,15 +8,15 @@ gsap.registerPlugin(ScrollTrigger);
 import useSnaps from './hooks/useSnaps';
 import ImageBlock from './components/imageBlock';
 
-const IMAGE_MIN_WIDTH = 280;
-const IMAGES_LENGTH = 10;
+const IMAGE_MIN_WIDTH = 380;
+const IMAGES_LENGTH = 15;
 
 const Snaps = () => {
 
     useGSAP(
         () => {
             gsap.to('.snap-images', {
-                x: isDesktop ? -(10 * IMAGE_MIN_WIDTH) : 0,
+                x: isDesktop ? - (IMAGES_LENGTH * IMAGE_MIN_WIDTH) : 0,
                 duration: 0.2,
                 ease: 'power1.inOut',
                 scrollTrigger: {
@@ -25,7 +25,7 @@ const Snaps = () => {
                     end: () => `+=${IMAGES_LENGTH * IMAGE_MIN_WIDTH}`,
                     scrub: true,
                     pin: true,
-                    markers: true
+                    markers: false
                 }
             });
         },

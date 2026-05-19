@@ -9,7 +9,7 @@ const ImageBlock: React.FC<ImageType> = (props) => {
     } = props
 
     return (
-        <div className={'flex flex-col min-w-90 items-center'}>
+        <div className={'flex flex-col min-w-fit min-h-fit items-center'}>
             <img src={image_link} className={'h-150 w-100'} />
             <span className={'font-gotham text-xl mt-5'}>
                 {location}
