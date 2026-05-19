@@ -39,7 +39,7 @@ const PersonalProjects = () => {
                 trigger: ".content",
                 start: isDesktop ? "top 55%" : "top 20%",
                 end: isDesktop ? "bottom bottom" :"bottom 87%",
-                markers: true,
+                markers: false,
                 invalidateOnRefresh: true
             }
         });
@@ -51,7 +51,7 @@ const PersonalProjects = () => {
                     trigger: '.content',
                     start: "40% 30%",
                     end: "bottom bottom",
-                    markers: true
+                    markers: false
                 }
             },{
                 yPercent: '2',
