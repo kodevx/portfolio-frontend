@@ -2,7 +2,8 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { SplitText } from 'gsap/all';
 
-import dp_image from './icons/dp_image.jpeg';
+import { PORTRAIT_IMAGE } from '../../constants/constants';
+
 import HoverTextAnimate from '../../components/common/HoverTextAnimate';
 
 const Home = () => {
@@ -54,7 +55,7 @@ const Home = () => {
         <div className={'flex flex-col justify-center items-center box-border h-screen'}>
             <section className={'font-gotham flex flex-col justify-center items-center'}>
                 <div>
-                    <img src={dp_image} className={'dpImage h-70 w-70 rounded-full'} alt={'dp-image'} />    
+                    <img src={PORTRAIT_IMAGE} className={'dpImage h-70 w-70 rounded-full'} alt={'dp-image'} />    
                 </div>
                 <div className={'flex flex-col items-center mt-12'}>
                     <div className='flex flex-row text-4xl tracking-[7px] name'>
