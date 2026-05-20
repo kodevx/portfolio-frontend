@@ -8,7 +8,9 @@ gsap.registerPlugin(ScrollTrigger);
 import useSnaps from './hooks/useSnaps';
 import ImageBlock from './components/imageBlock';
 
-const IMAGE_MIN_WIDTH = 380;
+import IG_ICON from './icons/ig.png';
+
+const IMAGE_MIN_WIDTH = 400;
 const IMAGES_LENGTH = 15;
 
 const Snaps = () => {
@@ -55,8 +57,12 @@ const Snaps = () => {
                 <div className={'font-ethereal m-20 tracking-wider text-9xl title'}>
                     <span>Snaps</span>
                 </div>
-                <div className={"snap-images sm:grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 sm:gap-20 lg:gap-15 xl:gap-10 xl:flex xl:flex-row w-full mb-10 border-blue-500 border-2"}>
+                <div className={"snap-images sm:grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 sm:gap-20 lg:gap-15 xl:gap-10 xl:flex xl:flex-row w-full mb-10"}>
                     {imageListElements}
+                </div>
+                <div className={'mt-40 mb-20 flex flex-row justify-center items-center'}>
+                    <img src={IG_ICON} className={'h-8 w-8 mr-2'} />
+                    <div className={'font-alan text-3xl'}>{'still.focus'}</div>
                 </div>
             </div>
         </div>
