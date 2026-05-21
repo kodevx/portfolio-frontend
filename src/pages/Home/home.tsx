@@ -26,8 +26,8 @@ const Home = () => {
         })
         .from(nameSplit.chars, {
             yPercent: '100',
-            duration: 0.5,
-            ease: 'power1.inOut',
+            duration: 1.3,
+            ease: 'expo.out',
             stagger: 0.06
         })
         .fromTo('.specialize', {
