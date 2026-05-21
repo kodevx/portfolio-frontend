@@ -11,7 +11,11 @@ const Home = () => {
     useGSAP(() => {
         const nameSplit = new SplitText('.name', { type: 'chars, words' })
 
-        gsap.fromTo('.dpImage', {
+        const homeTimeline = gsap.timeline({
+            scrollTrigger: '.home-root'
+        })
+
+        homeTimeline.fromTo('.dpImage', {
             y: 20,
             opacity: 0,
         },{
@@ -19,40 +23,29 @@ const Home = () => {
             opacity: 1,
             duration: 0.5,
             ease: 'power1.inOut',
-        });
-
-        gsap.from(nameSplit.chars, {
+        })
+        .from(nameSplit.chars, {
             yPercent: '100',
-            duration: 1,
-            ease: 'expo.out',
+            duration: 0.5,
+            ease: 'power1.inOut',
             stagger: 0.06
-        });
-
-        gsap.fromTo('.specialize', {
+        })
+        .fromTo('.specialize', {
             y: 20,
             opacity: 0,
-            duration: 1.5,
+            duration: 0.5,
             ease: 'power1.inOut',
             repeat: 1
         },{
             y: 0,
             opacity: 1,
-            delay: 1,
+            delay: 0.5,
         });
-
-        gsap.fromTo('polygon', {
-            duration: 2,
-            rotation: 360,
-            repeat: 1,
-            yoyo: true
-        },{
-            rotation: 0
-        })
 
     }, []);
 
     return (
-        <div className={'flex flex-col justify-center items-center box-border h-screen'}>
+        <div className={'home-root flex flex-col justify-center items-center box-border h-screen'}>
             <section className={'font-gotham flex flex-col justify-center items-center'}>
                 <div>
                     <img src={PORTRAIT_IMAGE} className={'dpImage h-70 w-70 rounded-full'} alt={'dp-image'} />    
