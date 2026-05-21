@@ -60,9 +60,14 @@ const Snaps = () => {
                 <div className={"snap-images sm:grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 sm:gap-20 lg:gap-15 xl:gap-10 xl:flex xl:flex-row w-full mb-10"}>
                     {imageListElements}
                 </div>
-                <div className={'mt-40 mb-20 flex flex-row justify-center items-center'}>
-                    <img src={IG_ICON} className={'h-8 w-8 mr-2'} />
-                    <div className={'font-alan text-3xl'}>{'still.focus'}</div>
+                <div className={'mt-40 mb-20 flex flex-col justify-center items-center'}>
+                    <div className={'font-alan m-20 text-2xl'}>
+                        {`Beautiful memories were made and more to go ...`}
+                    </div>
+                    <div className={'flex flex-row justify-center items-center'}>
+                        <img src={IG_ICON} className={'h-7 w-7 mr-3'} />
+                        <div className={'font-alan text-3xl'}>{'still.focus'}</div>
+                    </div>
                 </div>
             </div>
         </div>
