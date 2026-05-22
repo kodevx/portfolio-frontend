@@ -6,6 +6,7 @@ import PersonalIcon from '../../common/PersonalIcon';
 import { isMobile } from '../../../utils/screenUtils';
 
 import useHeader from './hooks/useHeader';
+import Shimmer from './shimmers';
 
 const Header: React.FC = () => {
 
@@ -18,7 +19,7 @@ const Header: React.FC = () => {
     const headerElements = useMemo(
         () => (
             isLoading 
-                ?   <div>{'Shimmer...'}</div>
+                ?   <Shimmer />
                 :   data.map((data) => (
                         <Link id={data.id} to={data.url_link} className={'font-gotham tracking-widest xs:text-sm xs:pb-10'}>
                             <div className={'flex justify-center p-5 h-auto w-auto rounded-full'}>
