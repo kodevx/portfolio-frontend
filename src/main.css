@@ -52,4 +52,15 @@
   text-rendering: optimizeSpeed
 }
 
+@media (width <= 700px) {
+  .hover-text {
+    font-size: 0.9rem;
+  }
+  .hover-text-container { 
+    line-height: 0.9rem;
+    overflow: hidden;
+    height: 0.9rem;
+  }
+}
+
 

@@ -48,14 +48,14 @@ const Home = () => {
         <div className={'home-root flex flex-col justify-center items-center box-border h-screen'}>
             <section className={'font-gotham flex flex-col justify-center items-center'}>
                 <div>
-                    <img src={PORTRAIT_IMAGE} className={'dpImage h-70 w-70 rounded-full'} alt={'dp-image'} />    
+                    <img src={PORTRAIT_IMAGE} className={'dpImage sm:h-28 sm:w-28 md:h-70 md:w-70 rounded-full'} alt={'dp-image'} />    
                 </div>
                 <div className={'flex flex-col items-center mt-12'}>
-                    <div className='flex flex-row text-4xl tracking-[7px] name'>
+                    <div className={'flex flex-row text-md sm:text-4xl tracking-[7px] name'}>
                         <h1 className={'name'}>ROHITH</h1>
                         <h1 className={'name ml-5'}>NAIR</h1>
                     </div>
-                    <div className={'text-2xl mt-3 tracking-[7px] specialize items-center'}>
+                    <div className={'mt-3 md:mt-5 tracking-[1.7px] md:tracking-[7px] specialize items-center'}>
                         <HoverTextAnimate 
                             initialText={'FULL-STACK DEVELOPER'} 
                             hoverText={'CYBERSECURITY ANALYST'}
