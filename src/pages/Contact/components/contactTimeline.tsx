@@ -71,14 +71,19 @@ const ContactTimeline: React.FC<Contact> = (props) => {
     return (
         <div className={'contact-root font-gotham flex justify-center items-center flex-col h-screen'}>
             <div className={'contact-title text-7xl tracking-widest flex flex-col md:flex-row md:justify-between items-center'}>
-                <div className={'md:mr-2'}>CONTACT</div> 
+                <div className={'md:mr-4'}>CONTACT</div> 
                 <div>Rohith</div>
             </div>
             <div className={'contact-description mt-30 text-xl font-louis'}>Well, since you're here let's get in touch! ✌🏼</div>
             <img src={MailIcon} className={'contact-icon w-40 h-40 mt-20 mb'} alt={'mail-icon'} />
-            <a href={`mailto:${emailId}`} className={'contact-email-id font-louis mt-7 text-lg hover:transition delay-50 duration-300 ease-out hover:scale-150 hover:text-emerald-500'}>
-                {emailId}
-            </a>
+            <div className={'mt-10'}>
+                <a 
+                    href={`mailto:${emailId}`} 
+                    className={'contact-email-id font-louis text-xl hover:transition delay-50 duration-300 ease-out hover:text-emerald-500'}
+                >
+                    {emailId}
+                </a>
+            </div>
         </div>
     )
 }
