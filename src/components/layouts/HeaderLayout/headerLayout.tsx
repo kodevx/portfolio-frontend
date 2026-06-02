@@ -39,7 +39,7 @@ const Header: React.FC = () => {
             {isMobile ? (
                 <div className={'flex justify-end items-center'}>
                     <Sidebar>
-                        <div className={'flex flex-col text-5xl p-10'}>
+                        <div className={'flex flex-col text-2xl p-10'}>
                             {headerElements}
                         </div>
                     </Sidebar>
