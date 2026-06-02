@@ -33,7 +33,7 @@ const Header: React.FC = () => {
 
     return (
         <header className={'font-gotham flex flex-row justify-between md:justify-normal md:flex-col'}>
-            <div className={'flex self-center mt-7 mb-2.5'}>
+            <div className={'flex self-center mx-8 lg:ml-0 mt-7 mb-2.5'}>
                 <PersonalIcon />
             </div>
             {isMobile ? (
