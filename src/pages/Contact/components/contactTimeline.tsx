@@ -24,7 +24,7 @@ const ContactTimeline: React.FC<Contact> = (props) => {
                         trigger: '.contact-root',
                         start: 'top 50%',
                         end: 'top bottom',
-                        markers: true
+                        // markers: true
                     }
                 }, {
                     yPercent: '50',
