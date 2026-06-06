@@ -74,7 +74,7 @@ const ContactTimeline: React.FC<Contact> = (props) => {
                 <div className={'md:mr-4'}>CONTACT</div> 
                 <div>Rohith</div>
             </div>
-            <div className={'contact-description mt-30 text-xl font-louis tracking-wider'}>Well, since you're here let's get in touch! ✌🏼</div>
+            <div className={'contact-description mt-30 text-xl font-louis tracking-wider text-center'}>Well, since you're here let's get in touch! ✌🏼</div>
             <img src={MailIcon} className={'contact-icon w-40 h-40 mt-20 mb'} alt={'mail-icon'} />
             <div className={'mt-10'}>
                 <a 
