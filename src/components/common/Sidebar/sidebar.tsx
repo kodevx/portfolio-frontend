@@ -48,7 +48,9 @@ const Sidebar: React.FC<SidebarType> = (props) => {
                                 <img src={CLOSE_ICON} className={'h-15 w-15'} alt={'close-icon'} />
                             </Button>
                         </div>
-                        {props.children}
+                        <div onClick={() => { handleSidebar(); }}>
+                            {props.children}
+                        </div>
                     </div>
                 </div>
             </aside>
