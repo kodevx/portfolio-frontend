@@ -17,8 +17,8 @@ const BlogCard: React.FC<Blogs> = (props) => {
     const refinedDate = getRefinedDateFormat(date);
 
     return (
-        <a href={`/blogs/${id}`} className='flex justify-center'>
-            <div className='flex flex-col cursor-pointer'>
+        <a href={`/blogs/${id}`} className={'flex justify-center'}>
+            <div className={'flex flex-col cursor-pointer'}>
                 <div className={'mb-5 lg:mb-0'}>
                     <img src={image_url} className={'h-auto w-full rounded-2xl'} alt={"blog-card-image"} />
                 </div>
