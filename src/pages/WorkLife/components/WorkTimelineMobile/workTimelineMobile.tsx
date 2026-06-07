@@ -149,7 +149,7 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                     // markers: true,
                     pin: true,
                     pinType: "transform",
-                    start: "top 40%",
+                    start: "top 43%",
                     end: () => `+=${company3Element.offsetHeight}`
                 }
             })
@@ -165,11 +165,11 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
     },[]);
 
     return (
-        <div className={'history-root flex flex-col justify-center items-center mb-20'}>
+        <div className={'history-root flex flex-col justify-center items-center mb-1 lg:mb-20'}>
             <div className={'work-title font-gotham text-4xl tracking-wider my-25'}>
                 {'WORK LIFE'}
             </div>
-            <div className={'work-timline-path flex flex-col justify-center items-center'}>
+            <div className={'work-timline-path flex flex-col justify-center items-start'}>
                 <div className={'work1-flow flex flex-row ml-10'}>
                     <div className={'flex flex-row relative company1'}>
                         <div className={'h-7 w-7 rounded-full marker1 border-5 border-white bg-linear-to-b from-amber-500 to-yellow-300 z-40'} />
@@ -275,15 +275,14 @@ const WorkTimelineMobile: React.FC<WorkTimelineType> = (props) => {
                                 )}
                             </div>
                         </div>
-                        <div className={'compny3-joined-date font-alan text-lg tracking-wider ml-4'}>
+                        <div className={'compny3-joined-date font-alan text-lg tracking-wider ml-4 mb-4'}>
                             {data ? getRefinedDateStringFormat(data[2].start_date) : null}
                         </div>
                     </div>
                 </div>
-                
-                <div className={'work-title font-alan text-xl tracking-wider my-40'}>
-                    {data && data[3].first_designation}
-                </div>
+            </div>
+            <div className={'work-title font-alan text-xl tracking-wider my-30 self-center text-center'}>
+                {data && data[3].first_designation}
             </div>
         </div>
     )

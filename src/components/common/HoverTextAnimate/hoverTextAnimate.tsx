@@ -50,7 +50,7 @@ const HoverTextAnimate: React.FC<HoverTextAnimateProps> = (props) => {
     
     return (
         <div
-            className={'hover-text-container will-change-transform'}
+            className={'hover-text-container will-change-transform block'}
             onMouseLeave={handleOnMouseLeave}
             onMouseOver={handleOnMouseOver}
         >
