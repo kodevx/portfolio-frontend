@@ -54,7 +54,7 @@ const Snaps = () => {
     return (
         <div className={'image-slider overflow-x-hidden h-full w-full box-border no-scrollbar'}>
             <div>
-                <div className={'font-ethereal m-20 tracking-wider text-9xl title'}>
+                <div className={'font-ethereal m-20 tracking-wider text-7xl md:text-9xl title'}>
                     <span>Snaps</span>
                 </div>
                 <div className={"snap-images no-scrollbar sm:grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 sm:gap-20 lg:gap-15 xl:gap-10 xl:flex xl:flex-row w-full mb-10"}>
