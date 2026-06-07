@@ -61,7 +61,7 @@ const Snaps = () => {
                     {imageListElements}
                 </div>
                 <div className={'mt-40 mb-20 flex flex-col justify-center items-center'}>
-                    <div className={'font-alan m-20 text-2xl'}>
+                    <div className={'font-alan m-20 text-sm md:text-2xl text-center'}>
                         {`Beautiful memories were made and more to go ...`}
                     </div>
                     <div className={'flex flex-row justify-center items-center'}>
