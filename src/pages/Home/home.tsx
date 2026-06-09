@@ -26,20 +26,19 @@ const Home = () => {
         })
         .from(nameSplit.chars, {
             yPercent: '100',
-            duration: 1.3,
+            duration: 1.0,
             ease: 'expo.out',
             stagger: 0.06
         })
         .fromTo('.specialize', {
             y: 20,
             opacity: 0,
-            duration: 0.5,
+            duration: 0.1,
             ease: 'power1.inOut',
             repeat: 1
         },{
             y: 0,
-            opacity: 1,
-            delay: 0.5,
+            opacity: 1
         });
 
     }, []);
