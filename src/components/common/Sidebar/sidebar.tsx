@@ -45,7 +45,7 @@ const Sidebar: React.FC<SidebarType> = (props) => {
                                 style={'flex justify-center items-center cursor-pointer'}
                                 handleClick={handleSidebar}
                             >
-                                <img src={CLOSE_ICON} className={'h-15 w-15'} alt={'close-icon'} />
+                                <img src={CLOSE_ICON} className={'h-10 w-10'} alt={'close-icon'} />
                             </Button>
                         </div>
                         <div onClick={() => { handleSidebar(); }}>
