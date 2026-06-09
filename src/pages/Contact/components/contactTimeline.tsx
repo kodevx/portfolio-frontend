@@ -30,7 +30,7 @@ const ContactTimeline: React.FC<Contact> = (props) => {
                     yPercent: '50',
                     opacity: 1,
                     ease: 'sine',
-                    duration: 0.4
+                    duration: 0.5
                 })
                 .fromTo('.contact-description',{
                     yPercent: '0',
@@ -40,7 +40,7 @@ const ContactTimeline: React.FC<Contact> = (props) => {
                     yPercent: '50',
                     opacity: 1,
                     ease: 'sine',
-                    duration: 0.4
+                    duration: 0.5
                 })
                 .fromTo('.contact-icon',{
                     yPercent: '0',
@@ -50,7 +50,7 @@ const ContactTimeline: React.FC<Contact> = (props) => {
                     yPercent: '2',
                     opacity: 1,
                     ease: 'sine',
-                    duration: 0.4
+                    duration: 0.5
                 })
                 .fromTo('.contact-email-id',{
                     yPercent: '0',
@@ -64,13 +64,13 @@ const ContactTimeline: React.FC<Contact> = (props) => {
                     yPercent: '2',
                     opacity: 1,
                     ease: 'sine',
-                    duration: 0.3
+                    duration: 0.5
                 })
     } ,[]);
 
     return (
-        <div className={'contact-root font-gotham flex justify-center items-center flex-col h-screen'}>
-            <div className={'contact-title text-7xl tracking-widest flex flex-col md:flex-row md:justify-between items-center'}>
+        <div className={'contact-root mb-20 md:mb-0 font-gotham flex justify-center items-center flex-col h-full md:h-svh'}>
+            <div className={'contact-title text-5xl sm:text-7xl tracking-widest flex flex-col md:flex-row md:justify-between items-center'}>
                 <div className={'md:mr-4'}>CONTACT</div> 
                 <div>Rohith</div>
             </div>
