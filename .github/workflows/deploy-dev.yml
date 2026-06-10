@@ -1,6 +1,6 @@
 # This workflow will build the vite based app
 
-name: CI Vite Project
+name: CI Development Workflow
 
 on:
   push: 
