@@ -84,8 +84,6 @@ const PersonalProjects = () => {
             <div className={'content'}>
                 <div className={'flex justify-center font-gotham xs:text-sm sm:text-md md:text-2xl xl:text-4xl'}>
                     <div className={'m-15 xl:m-25 '}>
-                        <span className={'mb-24 tracking-wide'}>P E R S O N A L</span>
-                        <br/>
                         <span className={'tracking-wide'}>P R O J E C T S</span>
                     </div>
                 </div>
