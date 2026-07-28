@@ -2,9 +2,7 @@
 const SUCCESS = null;
 
 export const validateTextfield = (value: string): string | null => {
-    return value !== null &&
-    
-    value !== '' ? SUCCESS : 'This field is required.'
+    return value !== null && value !== '' ? SUCCESS : 'This field is required.'
 }
 
 export const validateImageUrl = (value: string): string | null => {
