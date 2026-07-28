@@ -95,7 +95,7 @@ const PersonalProjects = () => {
                 <svg 
                     className={"svg-icon"} 
                     width={"1600"} 
-                    height={"2500"}
+                    height={"3500"}
                     viewBox={"0 0 4295 8680"}
                     fill={"none"} 
                     xmlns={"http://www.w3.org/2000/svg"}
