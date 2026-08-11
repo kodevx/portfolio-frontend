@@ -4,6 +4,8 @@ A modern, minimalist portfolio built with <a href="https://vitejs.dev/">Vite</a>
 
 Built using Tailwind CSS, GSAP animations, TanStack Router, and React Query to create a fast, scalable, and interactive user experience.
 
+##### Note: The backend is hosted on Render's free tier, so it may take up to ~1 minute to wake up after a period of inactivity. Once awake, the application should respond normally.
+
 ---
 
 ## ✨ Overview
